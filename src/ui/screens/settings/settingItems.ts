@@ -16,6 +16,7 @@ export type SettingsTabId =
   | "Shortcuts"
   | "Youtube"
   | "Lastfm"
+  | "Listenbrainz"
   | "Discord"
   | "Privacy"
   | "Storage"
@@ -100,6 +101,8 @@ export const SETTING_ITEMS: SettingItem[] = [
   youtube("sync_library"),
   titled("Lastfm", "settings.lastfm.enabled", "scrobble"),
   titled("Lastfm", "settings.lastfm.keys"),
+  titled("Listenbrainz", "settings.listenbrainz.enabled", "scrobble"),
+  titled("Listenbrainz", "settings.listenbrainz.token"),
   titled("Discord", "settings.discord.enabled", "discord"),
   titled("Privacy", "ui.settings.stats_pause", "history"),
   row("Privacy", "ui.recs.hidden.section", "ui.recs.hidden.description", "hidden"),

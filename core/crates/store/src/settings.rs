@@ -15,6 +15,10 @@ pub const LASTFM_SESSION_KEY: &str = "lastfm_session_key";
 pub const LASTFM_USER: &str = "lastfm_user";
 pub const LASTFM_ENABLED: &str = "lastfm_enabled";
 pub const LASTFM_LAST_ERROR: &str = "lastfm_last_error";
+pub const LISTENBRAINZ_TOKEN: &str = "listenbrainz_token";
+pub const LISTENBRAINZ_USER: &str = "listenbrainz_user";
+pub const LISTENBRAINZ_ENABLED: &str = "listenbrainz_enabled";
+pub const LISTENBRAINZ_LAST_ERROR: &str = "listenbrainz_last_error";
 pub const IMPORT_PENDING_TRACK: &str = "import.pendingTrack";
 pub const YOUTUBE_SESSION: &str = "youtube_session";
 pub const YOUTUBE_PREFERENCES: &str = "youtube_preferences";
@@ -47,7 +51,7 @@ pub fn set(conn: &Connection, key: &str, value: &Value) -> Result<(), StoreError
     Ok(())
 }
 
-pub const SECRETS: [&str; 3] = [LASTFM_API_SECRET, LASTFM_SESSION_KEY, YOUTUBE_SESSION];
+pub const SECRETS: [&str; 4] = [LASTFM_API_SECRET, LASTFM_SESSION_KEY, LISTENBRAINZ_TOKEN, YOUTUBE_SESSION];
 const SECRETS_KEY_INFO: &str = "nuvo/secrets/v1";
 const SEALED_PREFIX: &str = "sealed1:";
 

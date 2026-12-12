@@ -2,7 +2,7 @@ import { afterAll, describe, expect, it } from "vitest";
 import { launchNuvo, type Look, type NuvoSession, type Size } from "./harness";
 
 const STEP = process.env.SETTINGS_STEP ?? "6-settings";
-const SECTIONS = ["about", "appearance", "playback", "sound", "notch", "youtube", "lastfm", "discord", "storage", "shortcuts"];
+const SECTIONS = ["about", "appearance", "playback", "sound", "notch", "youtube", "lastfm", "listenbrainz", "discord", "storage", "shortcuts"];
 const LOOKS: Look[] = [
   { preset: "nuvo", mode: "light" },
   { preset: "nuvo", mode: "dark" },

@@ -2268,6 +2268,28 @@
       "refused": "Last.fm не принял ключ или секрет. Проверьте их и попробуйте снова.",
       "unreachable": "Не удалось связаться с Last.fm. Проверьте подключение и попробуйте снова."
     },
+    "listenbrainz": {
+      "signed_out_title": "Не подключено",
+      "signed_out_description": "Вставьте пользовательский токен, чтобы подключиться",
+      "connect": "Подключить",
+      "disconnect": "Отключить",
+      "scrobbling": "Отправка включена",
+      "paused": "На паузе",
+      "queued": "В очереди: {count}",
+      "enabled": {
+        "title": "Отправлять прослушивания в ListenBrainz",
+        "description": "Песня засчитывается, когда сыграла половину длины или 4 минуты"
+      },
+      "token": {
+        "title": "Пользовательский токен",
+        "description": "Скопируйте его на странице настроек ListenBrainz. Nuvo хранит его зашифрованным и отправляет только в ListenBrainz.",
+        "label": "Пользовательский токен"
+      },
+      "get_token": "Открыть страницу настроек",
+      "last_error": "Последняя отправка не удалась: {message}",
+      "refused": "ListenBrainz не принял этот токен. Проверьте его и попробуйте снова.",
+      "unreachable": "Не удалось связаться с ListenBrainz. Проверьте подключение и попробуйте снова."
+    },
     "discord": {
       "enabled": {
         "title": "Показывать, что я слушаю, в Discord",
@@ -2407,6 +2429,11 @@
         "title": "Last.fm",
         "description": "Отправлять прослушанное в Last.fm",
         "find": "скробблинг, lastfm, история"
+      },
+      "listenbrainz": {
+        "title": "ListenBrainz",
+        "description": "Отправлять прослушанное в ListenBrainz",
+        "find": "скробблинг, listenbrainz, musicbrainz, история"
       },
       "discord": {
         "title": "Discord",

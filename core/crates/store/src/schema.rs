@@ -396,4 +396,7 @@ CREATE TABLE IF NOT EXISTS track_notes (
   body TEXT NOT NULL,
   updated_at INTEGER NOT NULL
 );
+"#, r#"
+ALTER TABLE scrobble_queue ADD COLUMN service TEXT NOT NULL DEFAULT 'lastfm';
+CREATE INDEX scrobble_queue_service_due ON scrobble_queue(service, next_attempt_at);
 "#];

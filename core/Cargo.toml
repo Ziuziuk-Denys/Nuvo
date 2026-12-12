@@ -20,6 +20,7 @@ nuvo-recs = { path = "crates/recs" }
 nuvo-recognize = { path = "crates/recognize" }
 nuvo-fetch = { path = "crates/fetch" }
 nuvo-lastfm = { path = "crates/lastfm" }
+nuvo-listenbrainz = { path = "crates/listenbrainz" }
 nuvo-net = { path = "crates/net" }
 nuvo-soundcloud = { path = "crates/soundcloud" }
 nuvo-import = { path = "crates/import" }

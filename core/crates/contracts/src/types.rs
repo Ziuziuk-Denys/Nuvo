@@ -698,7 +698,6 @@ pub struct LastfmStatus {
     pub last_error: Option<String>,
 }
 
-// Every field is optional. No Debug: it holds the secret
 #[derive(Deserialize, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct LastfmSettings {
@@ -706,6 +705,25 @@ pub struct LastfmSettings {
     pub api_key: Option<String>,
     #[serde(default)]
     pub api_secret: Option<String>,
+    #[serde(default)]
+    pub enabled: Option<bool>,
+}
+
+#[derive(Serialize, Debug, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct ListenBrainzStatus {
+    pub connected: bool,
+    pub user: Option<String>,
+    pub enabled: bool,
+    pub queued: i64,
+    pub last_error: Option<String>,
+}
+
+#[derive(Deserialize, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct ListenBrainzSettings {
+    #[serde(default)]
+    pub token: Option<String>,
     #[serde(default)]
     pub enabled: Option<bool>,
 }
