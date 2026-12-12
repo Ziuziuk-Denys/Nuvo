@@ -988,7 +988,22 @@
       "scan_watching_one": "Слежу за {count} папкой",
       "scan_watching_other": "Папок под наблюдением: {count}",
       "scan_watching_few": "Слежу за {count} папками",
-      "scan_watching_many": "Папок под наблюдением: {count}"
+      "scan_watching_many": "Папок под наблюдением: {count}",
+      "view_label": "Вид локальной музыки",
+      "view_albums": "Альбомы",
+      "view_songs": "Песни",
+      "back_to_albums": "Альбомы",
+      "songs_one": "{count} песня",
+      "songs_few": "{count} песни",
+      "songs_many": "{count} песен",
+      "songs_other": "{count} песни",
+      "minutes": "{minutes} мин",
+      "various": "Разные исполнители",
+      "no_album_one": "У {count} песни нет тега альбома",
+      "no_album_few": "У {count} песен нет тега альбома",
+      "no_album_many": "У {count} песен нет тега альбома",
+      "no_album_other": "У {count} песни нет тега альбома",
+      "show_songs": "Показать"
     },
     "lock": {
       "count_one": "{count} слово",

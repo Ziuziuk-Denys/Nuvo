@@ -1,0 +1,189 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: var(--n-s-5) var(--n-s-4);
+  margin: 0;
+  padding: var(--n-s-1) var(--n-s-2) 0;
+  list-style: none;
+}
+
+.tile {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--n-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tile:focus-visible {
+  outline: none;
+}
+
+/* The cover covers most of the square and a record waits behind it, so the tile slides it out on hover */
+.sleeve {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  margin-bottom: 6px;
+}
+
+.art {
+  position: absolute;
+  inset: 0 14% 0 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--n-fill);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.18);
+  transition: transform 420ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.art > span {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.record {
+  position: absolute;
+  top: 15%;
+  bottom: 15%;
+  left: 12%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #d9d9de 0 9%, #17171a 10% 100%), repeating-radial-gradient(circle, #17171a 0 2px, #222226 3px 4px);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.06);
+  transition: transform 520ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.tile:hover .record,
+.tile:focus-visible .record {
+  transform: translateX(24%) rotate(40deg);
+}
+
+.tile:hover .art,
+.tile:focus-visible .art {
+  transform: translateX(-2%);
+}
+
+.tile:focus-visible .art {
+  box-shadow: 0 0 0 3px var(--n-focus-halo);
+}
+
+.title,
+.sub {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.title {
+  font-size: 14px;
+  font-weight: 560;
+  line-height: 20px;
+}
+
+.sub {
+  color: var(--n-ink-2);
+  font-size: 12.5px;
+  line-height: 17px;
+}
+
+.page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--n-s-4);
+}
+
+.lamp {
+  position: absolute;
+  inset: -40px -40px auto -40px;
+  height: 420px;
+  background: radial-gradient(
+    520px 300px at 200px 170px,
+    color-mix(in srgb, var(--light) 34%, transparent) 0%,
+    color-mix(in srgb, var(--light) 18%, transparent) 45%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.page > :not(.lamp) {
+  position: relative;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 4px;
+  margin: 0;
+  padding: 4px 8px 4px 2px;
+  border: 0;
+  background: none;
+  color: var(--n-ink-2);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.back:hover {
+  color: var(--n-ink);
+}
+
+.head {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--n-s-3);
+}
+
+.big {
+  flex: none;
+  width: 300px;
+  margin: 0;
+}
+
+.big .record {
+  transform: translateX(24%) rotate(40deg);
+}
+
+.about {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: var(--n-s-2);
+  padding-bottom: 6px;
+}
+
+.name {
+  margin: 0;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+
+.line {
+  margin: 0 0 var(--n-s-2);
+  color: var(--n-ink-2);
+  font-size: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .art,
+  .record {
+    transition: none;
+  }
+}
