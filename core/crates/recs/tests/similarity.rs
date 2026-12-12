@@ -141,7 +141,7 @@ fn lists_stored_under_the_old_source_names_are_current_after_the_upgrade() {
     pool::replace(&conn, "old1", "youtube-radio", &[snapshot("a", "A", "Z"), snapshot("b", "B", "Z")], NOW).unwrap();
     pool::replace(&conn, "old2", "soundcloud-radio", &[snapshot("sc:9", "C", "Z")], NOW).unwrap();
     // Back to the database a version 15 build left: old names, no fetch notes.
-    conn.execute_batch(&format!("DROP INDEX play_events_started; ALTER TABLE play_events DROP COLUMN tz_offset_min; ALTER TABLE play_events DROP COLUMN source; DROP TABLE pool_fetches; DROP TABLE rec_starters; UPDATE candidate_edges SET fetched_at = {NOW}; PRAGMA user_version = 15;")).unwrap();
+    conn.execute_batch(&format!("DROP INDEX play_events_started; ALTER TABLE play_events DROP COLUMN tz_offset_min; ALTER TABLE play_events DROP COLUMN source; DROP INDEX scrobble_queue_service_due; ALTER TABLE scrobble_queue DROP COLUMN service; DROP TABLE pool_fetches; DROP TABLE rec_starters; UPDATE candidate_edges SET fetched_at = {NOW}; PRAGMA user_version = 15;")).unwrap();
     drop(conn);
 
     let conn = nuvo_store::open_connection(&dir.path().join("library.db"), &[7u8; 32], &dir.path().join("backups")).unwrap();
