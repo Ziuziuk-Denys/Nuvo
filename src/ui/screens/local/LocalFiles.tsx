@@ -39,7 +39,15 @@ function skippedText(skipped: Skipped, t: TFunction): string {
   return skipped.count ? t("ui.local.scan_skipped", { count: skipped.count, kinds }) : t("ui.local.scan_skipped_plain", { kinds });
 }
 
-export function LocalFiles({ query, sort = "artist" }: { query: string; sort?: LibrarySort }): JSX.Element {
+export function LocalFiles({
+  query,
+  sort = "artist",
+  openAlbum: albumToOpen = null,
+}: {
+  query: string;
+  sort?: LibrarySort;
+  openAlbum?: string | null;
+}): JSX.Element {
   const { t } = useTranslation();
   const { roots, failed: rootsFailed, reload: reloadRoots } = useLocalRoots();
   const scan = useLocalScan();
@@ -49,7 +57,7 @@ export function LocalFiles({ query, sort = "artist" }: { query: string; sort?: L
     const stored = localStorage.getItem(VIEW_KEY);
     return stored === "songs" || stored === "albums" ? stored : null;
   });
-  const [openKey, setOpenKey] = useState<string | null>(null);
+  const [openKey, setOpenKey] = useState<string | null>(albumToOpen);
   const setView = (next: View) => {
     localStorage.setItem(VIEW_KEY, next);
     setChosen(next);
@@ -57,7 +65,7 @@ export function LocalFiles({ query, sort = "artist" }: { query: string; sort?: L
   };
   const grouped = useMemo(() => groupAlbums(items), [items]);
   // Until the person picks a view, music without album tags opens as a plain list
-  const view: View = chosen ?? (loading || grouped.albums.length > 0 ? "albums" : "songs");
+  const view: View = openKey ? "albums" : (chosen ?? (loading || grouped.albums.length > 0 ? "albums" : "songs"));
   const openAlbum = grouped.albums.find((album) => album.key === openKey) ?? null;
   const tracks = useMemo(() => sortLocal(items.map(toPlayerTrack), sort), [items, sort]);
   const shown = useMemo(() => tracks.map((track, index) => ({ track, index })), [tracks]);

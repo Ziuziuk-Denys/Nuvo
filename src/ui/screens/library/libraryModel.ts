@@ -1,5 +1,8 @@
 import { playlistHref } from "../../app/hrefs";
 import type { LibraryItemViewModel, LibraryPlaylistSummary } from "../../ports/library";
+import { toPlayerTrack } from "../../ports/localFiles";
+import type { Track } from "../../ports/player";
+import type { LocalAlbum } from "../local/albums";
 
 export type LibraryTab = "all" | "playlists" | "albums" | "artists" | "local";
 export const LIBRARY_TABS: LibraryTab[] = ["all", "playlists", "albums", "artists", "local"];
@@ -17,6 +20,7 @@ export interface LibraryEntry {
   own?: boolean;
   external?: boolean;
   creator?: string;
+  localTracks?: Track[];
 }
 
 type Translate = (key: string, vars?: Record<string, string | number>) => string;
@@ -24,6 +28,7 @@ type Translate = (key: string, vars?: Record<string, string | number>) => string
 export interface BuildInput {
   likedCount: number;
   localCount?: number;
+  localAlbums?: LocalAlbum[];
   playlists: LibraryPlaylistSummary[];
   items: LibraryItemViewModel[];
   importing?: ReadonlyMap<string, { done: number; total: number }>;
@@ -35,7 +40,7 @@ function importPercent(progress: { done: number; total: number } | undefined): n
   return progress.total > 0 ? Math.min(100, Math.floor((progress.done * 100) / progress.total)) : 0;
 }
 
-export function buildEntries({ likedCount, localCount = 0, playlists, items, importing, t }: BuildInput): LibraryEntry[] {
+export function buildEntries({ likedCount, localCount = 0, localAlbums = [], playlists, items, importing, t }: BuildInput): LibraryEntry[] {
   const you = t("ui.library.you");
   const entries: LibraryEntry[] = [
     {
@@ -103,6 +108,20 @@ export function buildEntries({ likedCount, localCount = 0, playlists, items, imp
       creator: item.kind === "artist" ? item.title : creator,
     });
   }
+  for (const album of localAlbums) {
+    entries.push({
+      kind: "album",
+      id: `local:${album.key}`,
+      title: album.title,
+      subtitle: album.artist ? t("ui.library.kind_album", { artist: album.artist }) : t("ui.library.kind_album_plain"),
+      cover: album.coverUrl || null,
+      count: album.views.length,
+      href: `/library?tab=local&album=${encodeURIComponent(album.key)}`,
+      addedAt: "",
+      creator: album.artist,
+      localTracks: album.views.filter((view) => !view.unsupported).map(toPlayerTrack),
+    });
+  }
   return entries;
 }
 
@@ -166,7 +185,7 @@ export function sortLocal<T extends { title: string; artists: string; album?: { 
 
 export function entryContext(entry: LibraryEntry): string {
   if (entry.kind === "liked") return "playlist:likes";
-  if (entry.kind === "local") return "local:library";
+  if (entry.kind === "local" || entry.localTracks) return "local:library";
   return `${entry.kind}:${entry.id}`;
 }
 

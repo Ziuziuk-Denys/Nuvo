@@ -24,7 +24,7 @@ import {
   type LibraryViewMode,
 } from "../../ports/library";
 import { usePageBackdrop } from "../../ports/backdrop";
-import { useLocalRoots } from "../../ports/localFiles";
+import { useLocalRoots, useLocalTracks } from "../../ports/localFiles";
 import { cancelSaves, exportDocument, saveAsFiles, useDownloadProgress } from "../../ports/exports";
 import { usePlayerStore } from "../../ports/player";
 import { Swap } from "../../flip";
@@ -47,6 +47,7 @@ import {
 import { LibraryGrid, TilePlaceholders } from "./LibraryGrid";
 import { LibraryList } from "./LibraryList";
 import { LocalFiles } from "../local/LocalFiles";
+import { groupAlbums } from "../local/albums";
 import look from "../look.module.css";
 import { MediaRowPlaceholder } from "../MediaRow";
 import { SearchField } from "../SearchField";
@@ -86,6 +87,8 @@ function sortOf(sorts: Partial<Record<LibraryTab, LibrarySort>>, tab: LibraryTab
 
 const NO_PLAYS: ContextPlays = new Map();
 
+const albumFromSearch = (search: string): string | null => new URLSearchParams(search).get("album");
+
 function tabFromSearch(search: string): LibraryTab {
   const tab = new URLSearchParams(search).get("tab");
   return LIBRARY_TABS.includes(tab as LibraryTab) ? (tab as LibraryTab) : "all";
@@ -106,6 +109,8 @@ function useLibraryEntries(t: TFunction) {
   const { data: likedCount } = useLikedTrackCount();
   const { roots } = useLocalRoots();
   const localCount = roots.reduce((sum, root) => sum + root.files, 0);
+  const { items: localItems } = useLocalTracks("");
+  const localAlbums = useMemo(() => (localCount > 0 ? groupAlbums(localItems).albums : []), [localCount, localItems]);
   const summaries = useImportSummaries();
   const importing = useMemo(() => progressByPlaylist(summaries), [summaries]);
 
@@ -114,12 +119,13 @@ function useLibraryEntries(t: TFunction) {
       buildEntries({
         likedCount: likedCount ?? 0,
         localCount,
+        localAlbums,
         playlists: playlists.data.playlists,
         items: [...savedPlaylists, ...albums, ...artists, ...youtube],
         importing,
         t,
       }),
-    [likedCount, localCount, playlists.data, savedPlaylists, albums, artists, youtube, importing, t],
+    [likedCount, localCount, localAlbums, playlists.data, savedPlaylists, albums, artists, youtube, importing, t],
   );
   // every source first, so a cold visit never flashes "empty" or reshuffles as kinds arrive
   const loading = playlists.isLoading || !albumsLoaded || !artistsLoaded || !savedLoaded;
@@ -140,7 +146,7 @@ function menuItems(entry: LibraryEntry, pinned: boolean, t: TFunction, open: () 
     { label: t("ui.library.open"), onSelect: open },
     { label: t("ui.library.play"), onSelect: () => void playLibraryEntry(entry, entryContext(entry)) },
   ];
-  if (entry.kind === "local") return items;
+  if (entry.kind === "local" || entry.localTracks) return items;
   if (entry.kind === "liked") {
     const share = async () => {
       // shortcut: a failed load leaves the menu without a sheet, the Liked page itself shows the error
@@ -179,11 +185,13 @@ export function Library(): JSX.Element {
   const navigate = useNavigate();
   const { search, key } = useLocation();
   const [tab, setTab] = useState<LibraryTab>(() => tabFromSearch(search));
+  const [openAlbum, setOpenAlbum] = useState(() => albumFromSearch(search));
   const link = `${key}${search}`;
   const [linkKey, setLinkKey] = useState(link);
   if (linkKey !== link) {
     setLinkKey(link);
     setTab(tabFromSearch(search));
+    setOpenAlbum(albumFromSearch(search));
   }
   const [query, setQuery] = useState("");
   const [view, setView] = useState<LibraryViewMode>(readView);
@@ -267,7 +275,7 @@ export function Library(): JSX.Element {
 
   let content: JSX.Element;
   if (tab === "local") {
-    content = <LocalFiles query={deferredQuery} sort={sort} />;
+    content = <LocalFiles key={openAlbum ?? ""} query={deferredQuery} sort={sort} openAlbum={openAlbum} />;
   } else if (loading) {
     content =
       view === "grid" ? (
@@ -321,7 +329,17 @@ export function Library(): JSX.Element {
         <div className={styles.bar}>
           <div className={styles.tabs} role="tablist" aria-label={t("ui.library.tabs")} data-tour="library-tabs">
             {tabs.map((item) => (
-              <button key={item.id} type="button" role="tab" aria-selected={item.id === tab} className={look.tab} onClick={() => setTab(item.id)}>
+              <button
+                key={item.id}
+                type="button"
+                role="tab"
+                aria-selected={item.id === tab}
+                className={look.tab}
+                onClick={() => {
+                  setTab(item.id);
+                  setOpenAlbum(null);
+                }}
+              >
                 {item.id === tab ? <Lens group="library-tab" value={tab} radius={16} className={styles.tabLens} /> : null}
                 {item.label}
               </button>

@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import type { LibraryItemViewModel, LibraryPlaylistSummary } from "../../ports/library";
-import { buildEntries, sortEntries, sortLocal, visibleEntries } from "./libraryModel";
+import type { LocalTrackView } from "../../ports/localFiles";
+import { groupAlbums } from "../local/albums";
+import { buildEntries, entryContext, sortEntries, sortLocal, visibleEntries } from "./libraryModel";
 
 const t = (key: string, vars?: Record<string, string | number>) => (vars ? `${key}(${Object.values(vars).join(",")})` : key);
 
@@ -112,5 +114,46 @@ describe("local songs in All", () => {
     ]);
     expect(visibleEntries(entries, "playlists", "").map((entry) => entry.kind)).toEqual(["liked"]);
     expect(buildEntries({ likedCount: 0, localCount: 0, playlists: [], items: [], t }).map((entry) => entry.kind)).toEqual(["liked"]);
+  });
+});
+
+describe("local albums in the library", () => {
+  const t = (key: string) => key;
+  const view = (title: string, unsupported: LocalTrackView["unsupported"] = null): LocalTrackView => ({
+    track: {
+      id: `local:${title}`,
+      title,
+      artists: "Velvet Hour",
+      artistList: [{ name: "Velvet Hour" }],
+      coverUrl: "cover",
+      durationMs: 1000,
+      album: { id: "", title: "Night" },
+    },
+    codec: "mp3",
+    bitrateKbps: null,
+    sampleRate: null,
+    bitDepth: null,
+    lossless: false,
+    unsupported,
+    hasLyrics: false,
+    tags: { albumArtist: null, trackNo: null, discNo: null, year: null },
+  });
+  const localAlbums = groupAlbums([view("One"), view("Two", "codec")]).albums;
+  const entries = buildEntries({ likedCount: 0, localCount: 2, localAlbums, playlists: [], items: [], t });
+
+  it("shows them in All and Albums, opening the album inside On this computer", () => {
+    for (const tab of ["all", "albums"] as const) {
+      const album = visibleEntries(entries, tab, "").find((entry) => entry.localTracks);
+      expect(album?.title, tab).toBe("Night");
+      expect(album?.count).toBe(2);
+      expect(album?.href).toBe("/library?tab=local&album=night%00velvet%20hour");
+    }
+    expect(visibleEntries(entries, "playlists", "").some((entry) => entry.localTracks)).toBe(false);
+  });
+
+  it("plays only the songs that can be played, in the local context", () => {
+    const album = entries.find((entry) => entry.localTracks)!;
+    expect(album.localTracks?.map((track) => track.title)).toEqual(["One"]);
+    expect(entryContext(album)).toBe("local:library");
   });
 });
