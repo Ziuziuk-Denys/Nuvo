@@ -141,7 +141,7 @@ export function ShuffleCard({
         <div className={styles.about}>
           <span className={styles.from}>{t("ui.home.shuffle_from")}</span>
           <span className={styles.names}>{t("ui.home.shuffle_names", { names })}</span>
-          <Button variant="primary" className={styles.play} onClick={() => onPlay(0)}>
+          <Button variant="primary" className={styles.playAll} onClick={() => onPlay(0)}>
             <Icon name="play" size={16} />
             {t("ui.entity.play")}
           </Button>
