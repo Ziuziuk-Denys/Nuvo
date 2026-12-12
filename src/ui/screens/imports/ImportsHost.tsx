@@ -2,6 +2,7 @@ import { useMemo, useState, useSyncExternalStore, type JSX } from "react";
 import { useTranslation } from "../../ports/i18n";
 import type { ImportSummary } from "../../ports/imports";
 import { getImports, watchPendingTrack } from "../../ports/importsRuntime";
+import { usePlaylistsList } from "../../ports/library";
 import { ImportReport, type ReportPorts } from "./ImportReport";
 import { ImportSheet } from "./ImportSheet";
 import { useImportsUi } from "./importsUi";
@@ -15,6 +16,7 @@ export function ImportsHost(): JSX.Element {
   const report = reportId ? summaries.find((s) => s.id === reportId) : undefined;
   useFinishedNotice(summaries, t);
   const [note, setNote] = useState<string | null>(null);
+  const playlists = usePlaylistsList().data.playlists;
 
   const reportPorts = useMemo<ReportPorts>(() => {
     const { daemon, session, saveReport, searchSongs } = runtime;
@@ -53,6 +55,7 @@ export function ImportsHost(): JSX.Element {
         key={sheet ? (sheet.initialLink ?? "sheet") : "closed"}
         open={sheet !== null}
         onClose={close}
+        playlists={playlists}
         actions={runtime.actions}
         initialLink={sheet?.initialLink}
         initialMode={sheet?.mode}

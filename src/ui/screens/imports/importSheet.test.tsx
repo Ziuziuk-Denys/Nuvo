@@ -93,6 +93,35 @@ describe("ImportSheet", () => {
     expect(button("ui.imports.open_report")).toBeTruthy();
   });
 
+  it("offers the user's own playlists as a target and posts the one picked", async () => {
+    const actions = fakeActions();
+    await mount({
+      actions,
+      playlists: [
+        { id: "pl a", title: "Road" },
+        { id: "pl b", title: "Night" },
+      ],
+    });
+    await typeInto("https://deezer.com/playlist/1");
+    await click("ui.imports.read");
+    await click("ui.imports.target_playlist");
+    const picker = document.querySelector("select") as HTMLSelectElement;
+    expect([...picker.options].map((option) => option.textContent)).toEqual(["Road", "Night"]);
+    await act(async () => {
+      picker.value = "pl b";
+      picker.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    await click("ui.imports.import");
+    expect(actions.post).toHaveBeenCalledWith(LISTING, { kind: "playlist", id: "pl b" });
+  });
+
+  it("shows no playlist target when the user has no playlist yet", async () => {
+    await mount({ actions: fakeActions() });
+    await typeInto("https://deezer.com/playlist/1");
+    await click("ui.imports.read");
+    expect(button("ui.imports.target_playlist")).toBeFalsy();
+  });
+
   it("an import into a playlist opens that playlist at once, while it still matches", async () => {
     const started = { ...SUMMARY, targetKind: "playlist", targetId: "pl 1" } as ImportSummary;
     const onClose = vi.fn();

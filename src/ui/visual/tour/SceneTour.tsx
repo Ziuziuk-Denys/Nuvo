@@ -47,6 +47,16 @@ export function SceneTour({ onDone }: { onDone(): void }): JSX.Element {
   });
 
   useEffect(() => {
+    const onEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      onDone();
+    };
+    window.addEventListener("keydown", onEscape, true);
+    return () => window.removeEventListener("keydown", onEscape, true);
+  }, [onDone]);
+
+  useEffect(() => {
     if (step.press) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== "Enter" && event.key !== "ArrowRight") return;
@@ -74,6 +84,11 @@ export function SceneTour({ onDone }: { onDone(): void }): JSX.Element {
         {step.target ? null : <p className={styles.intro}>{text}</p>}
         <div className={styles.row}>
           <span className={styles.count}>{t("visual.tour.count", { step: String(index + 1), total: String(SCENE_TOUR.length) })}</span>
+          {last ? null : (
+            <Button variant="text" onClick={onDone}>
+              {t("visual.tour.skip")}
+            </Button>
+          )}
           {step.press ? (
             <span className={styles.press}>{t("visual.tour.press")}</span>
           ) : (

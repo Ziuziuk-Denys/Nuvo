@@ -25,7 +25,14 @@ const RATES: { value: "30" | "60"; label: string }[] = [
 const FADE_MS = 800;
 const ASPECT_LABEL = { tall: "9:16", square: "1:1", wide: "16:9" } as const;
 
-type State = { kind: "idle" } | { kind: "working"; done: number } | { kind: "saved"; path: string } | { kind: "failed"; message: string };
+type State = { kind: "idle" } | { kind: "working"; done: number } | { kind: "saved"; path: string; shown: Shown } | { kind: "failed"; message: string };
+
+interface Shown {
+  request: Omit<ClipRequest, "quality" | "fps" | "fadeMs">;
+  preview: string;
+  summary: string;
+  artists: string;
+}
 
 const megabytes = (bytes: number) => `${Math.max(1, Math.round(bytes / 1_000_000))} MB`;
 
@@ -56,6 +63,12 @@ export function ExportClip({
   const start = async () => {
     abort.current = new AbortController();
     setState({ kind: "working", done: 0 });
+    const shown: Shown = {
+      request,
+      preview,
+      artists,
+      summary: `${request.name} · ${formatTime(lenMs)} · ${estimate.width}×${estimate.height} · ${fps} fps`,
+    };
     const result = await exportClip(
       { ...request, quality, fps: Number(fps), fadeMs: fade ? FADE_MS : 0 },
       (done) => setState({ kind: "working", done }),
@@ -65,7 +78,7 @@ export function ExportClip({
     if (!result) setState({ kind: "idle" });
     else if ("path" in result) {
       setOpen(false);
-      setState({ kind: "saved", path: result.path });
+      setState({ kind: "saved", path: result.path, shown });
     } else setState({ kind: "failed", message: result.error });
   };
   const finish = useCallback(() => setState({ kind: "idle" }), []);
@@ -182,12 +195,21 @@ export function ExportClip({
       {state.kind === "saved" ? (
         <ExportDone
           path={state.path}
-          preview={preview}
-          aspect={aspect}
-          summary={`${request.name} · ${formatTime(lenMs)} · ${estimate.width}×${estimate.height} · ${fps} fps`}
-          caption={(style) =>
-            captionFor({ title: request.name, artists, lines: request.lines, fromMs, toMs: fromMs + lenMs, credit: t("visual.done.credit"), style })
-          }
+          preview={state.shown.preview}
+          aspect={state.shown.request.aspect}
+          summary={state.shown.summary}
+          caption={(style) => {
+            const { request: exported, artists: names } = state.shown;
+            return captionFor({
+              title: exported.name,
+              artists: names,
+              lines: exported.lines,
+              fromMs: exported.fromMs,
+              toMs: exported.fromMs + exported.lenMs,
+              credit: t("visual.done.credit"),
+              style,
+            });
+          }}
           onClose={finish}
         />
       ) : null}

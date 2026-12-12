@@ -270,6 +270,8 @@
       "target": "Import into",
       "target_new": "New playlist",
       "target_liked": "Liked songs",
+      "target_playlist": "A playlist",
+      "target_pick": "Add to which playlist",
       "honesty": "Songs are matched by title, artist and length. Nothing is guaranteed: the report lists every match and miss.",
       "notice": {
         "partial_one": "Apple Music showed {shown} of {total} track; the rest were not imported.",
@@ -381,7 +383,10 @@
         "many_one": "Importing {count} playlist",
         "many_other": "Importing {count} playlists",
         "progress": "{done} of {total} songs",
-        "done": "Import finished"
+        "done": "Import finished",
+        "left_one": "{count} song needs a look",
+        "left_other": "{count} songs need a look",
+        "open": "Open report"
       }
     },
     "island": {
@@ -1588,6 +1593,16 @@
       "empty": "Nothing played yet",
       "empty_filter": "No plays like that yet"
     },
+    "note": {
+      "menu_add": "Add a note",
+      "menu_edit": "Edit note",
+      "title": "Note",
+      "lead": "Only you see it. It stays on this device.",
+      "placeholder": "Where you heard it, why it matters, anything",
+      "save": "Save",
+      "remove": "Delete note",
+      "failed": "Couldn't save the note"
+    },
     "trim": {
       "menu": "Trim start and end",
       "title": "Trim start and end",
@@ -2716,7 +2731,8 @@
       "next": "Next",
       "done": "Done",
       "count": "{step} of {total}",
-      "press": "Press the highlighted button"
+      "press": "Press the highlighted button",
+      "skip": "Skip"
     },
     "choice": {
       "title": "How should songs look?",
