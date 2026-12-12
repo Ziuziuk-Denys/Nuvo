@@ -228,6 +228,19 @@ describe("Sheet", () => {
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
+  it("stays open when a press lands on a child portalled out of the panel", () => {
+    const onClose = vi.fn();
+    mount(
+      <Sheet open title="Where to" onClose={onClose} actions={[]}>
+        <Menu open anchor={host} onClose={vi.fn()} items={[{ label: "Road", onSelect: vi.fn() }]} />
+      </Sheet>,
+    );
+    const item = [...document.querySelectorAll("[role=menuitem]")].find((node) => node.textContent === "Road")!;
+    pointerDown(item);
+    fire(item, new MouseEvent("click", { bubbles: true }));
+    expect(onClose).not.toHaveBeenCalled();
+  });
+
   it("restores focus when closed", () => {
     function SheetHarness() {
       const [open, setOpen] = useState(true);

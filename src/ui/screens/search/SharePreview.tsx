@@ -1,7 +1,8 @@
 import { useEffect, useState, type JSX } from "react";
-import { Chip } from "../../components/Chip";
 import { Menu } from "../../components/Menu";
 import { Row } from "../../components/Row";
+import { TextField } from "../../components/TextField";
+import { Icon } from "../../icons/Icon";
 import { Sheet } from "../../components/Sheet";
 import { useTranslation } from "../../ports/i18n";
 import {
@@ -29,7 +30,10 @@ export interface SharePreviewProps {
 export function SharePreview({ share, ports, playlists, onClose, onImported }: SharePreviewProps): JSX.Element {
   const { t } = useTranslation();
   const [looked, setLooked] = useState<Map<number, CatalogTrack>>(new Map());
+  const untitled = t("ui.links.preview.untitled");
+  const title = displayText(share.title) || untitled;
   const [target, setTarget] = useState<ImportTarget>({ kind: "new" });
+  const [name, setName] = useState(title);
   const [pickerAnchor, setPickerAnchor] = useState<HTMLElement | null>(null);
   const [pickerOpen, setPickerOpen] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -42,14 +46,12 @@ export function SharePreview({ share, ports, playlists, onClose, onImported }: S
     return () => controller.abort();
   }, [share, ports]);
 
-  const untitled = t("ui.links.preview.untitled");
-  const title = displayText(share.title) || untitled;
   const chosenPlaylist = target.kind === "playlist" ? playlists.find((playlist) => playlist.id === target.id) : undefined;
 
   const start = () => {
     setBusy(true);
     setFailed(false);
-    importShare(share, target, untitled, ports, new AbortController().signal)
+    importShare({ ...share, title: target.kind === "new" ? name.trim() || title : share.title }, target, untitled, ports, new AbortController().signal)
       .then(({ summary, unreadable }) => {
         if (summary) onImported(summary, unreadable);
         else setFailed(true);
@@ -65,7 +67,7 @@ export function SharePreview({ share, ports, playlists, onClose, onImported }: S
       title={title}
       actions={[
         { label: t("common.cancel"), onClick: onClose },
-        { label: t("ui.links.preview.import"), onClick: start, primary: true, disabled: busy },
+        { label: t("ui.links.preview.import"), onClick: start, primary: true, disabled: busy || (target.kind === "playlist" && !chosenPlaylist) },
       ]}
     >
       <div className={styles.body}>
@@ -82,26 +84,45 @@ export function SharePreview({ share, ports, playlists, onClose, onImported }: S
             />
           ))}
         </div>
-        <div className={styles.targets} role="group" aria-label={t("ui.links.preview.target")}>
-          <Chip active={target.kind === "new"} onClick={() => setTarget({ kind: "new" })}>
-            {t("ui.links.preview.target_new")}
-          </Chip>
-          <Chip active={target.kind === "liked"} onClick={() => setTarget({ kind: "liked" })}>
-            {t("ui.links.preview.target_liked")}
-          </Chip>
+        {share.tracks.length > PREVIEW_ROWS ? <p className={styles.more}>{t("ui.links.preview.more", { count: share.tracks.length - PREVIEW_ROWS })}</p> : null}
+        <p className={styles.label}>{t("ui.links.preview.target")}</p>
+        <div className={styles.targets} role="radiogroup" aria-label={t("ui.links.preview.target")}>
+          <div className={styles.option} data-checked={target.kind === "new" ? "" : undefined}>
+            <button type="button" role="radio" aria-checked={target.kind === "new"} className={styles.choice} onClick={() => setTarget({ kind: "new" })}>
+              <Icon name="add" size={20} />
+              <span>{t("ui.links.preview.target_new")}</span>
+            </button>
+            {target.kind === "new" ? (
+              <TextField label={t("ui.links.preview.name_label")} value={name} onChange={setName} maxLength={80} size="m" onSubmit={start} />
+            ) : null}
+          </div>
+          <div className={styles.option} data-checked={target.kind === "liked" ? "" : undefined}>
+            <button type="button" role="radio" aria-checked={target.kind === "liked"} className={styles.choice} onClick={() => setTarget({ kind: "liked" })}>
+              <Icon name="liked" size={20} />
+              <span>{t("ui.links.preview.target_liked")}</span>
+            </button>
+          </div>
           {playlists.length > 0 ? (
-            <Chip
-              active={target.kind === "playlist"}
-              aria-haspopup="menu"
-              onClick={(event) => {
-                setPickerAnchor(event.currentTarget);
-                setPickerOpen(true);
-              }}
-            >
-              {chosenPlaylist ? displayText(chosenPlaylist.title) : t("common.add_to_playlist")}
-            </Chip>
+            <div className={styles.option} data-checked={target.kind === "playlist" ? "" : undefined}>
+              <button
+                type="button"
+                role="radio"
+                aria-checked={target.kind === "playlist"}
+                aria-haspopup="menu"
+                className={styles.choice}
+                onClick={(event) => {
+                  setPickerAnchor(event.currentTarget);
+                  setPickerOpen(true);
+                }}
+              >
+                <Icon name="playlist" size={20} />
+                <span>{chosenPlaylist ? displayText(chosenPlaylist.title) : t("ui.links.preview.existing")}</span>
+                <Icon name="chevron-down" size={16} />
+              </button>
+            </div>
           ) : null}
         </div>
+        <p className={styles.note}>{t("ui.links.preview.background")}</p>
         {failed ? (
           <p className={styles.line} role="alert">
             {t("ui.links.preview.failed")}

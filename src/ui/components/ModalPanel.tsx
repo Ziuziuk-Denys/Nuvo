@@ -1,4 +1,4 @@
-import { useRef, type CSSProperties, type JSX, type ReactNode } from "react";
+import { useRef, type CSSProperties, type JSX, type ReactNode, type SyntheticEvent } from "react";
 import { createPortal } from "react-dom";
 import { LAYER_ATTRIBUTE, trapTab, useLayer, usePresence } from "./layers";
 
@@ -21,6 +21,8 @@ export function ModalPanel({ open, onClose, labelledBy, dismissible = true, clas
 
   if (phase === null) return null;
 
+  // a menu portalled out of the panel still bubbles through React: only presses inside this layer count
+  const layerHas = (event: SyntheticEvent<HTMLElement>) => event.target instanceof Node && event.currentTarget.contains(event.target);
   const outside = (target: EventTarget) => !(target instanceof Node && panelRef.current?.contains(target));
 
   return createPortal(
@@ -29,10 +31,10 @@ export function ModalPanel({ open, onClose, labelledBy, dismissible = true, clas
       data-state={phase}
       {...{ [LAYER_ATTRIBUTE]: "" }}
       onPointerDown={(event) => {
-        pressedOutside.current = outside(event.target);
+        pressedOutside.current = layerHas(event) && outside(event.target);
       }}
       onClick={(event) => {
-        if (dismissible && pressedOutside.current && outside(event.target)) onClose();
+        if (layerHas(event) && dismissible && pressedOutside.current && outside(event.target)) onClose();
         pressedOutside.current = false;
       }}
     >

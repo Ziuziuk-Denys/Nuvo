@@ -600,7 +600,12 @@
         "target_new": "New playlist",
         "unreadable_one": "{count} entry in the link couldn't be read",
         "unreadable_other": "{count} entries in the link couldn't be read",
-        "untitled": "Shared playlist"
+        "untitled": "Shared playlist",
+        "name_label": "Playlist name",
+        "existing": "A playlist you have",
+        "background": "Songs are added in the background, you can keep listening.",
+        "more_one": "and {count} more song",
+        "more_other": "and {count} more songs"
       },
       "share": {
         "copied": "Link copied",
