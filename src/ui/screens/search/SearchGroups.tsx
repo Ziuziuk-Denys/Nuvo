@@ -3,6 +3,7 @@ import { Cover } from "../../components/Cover";
 import { Explicit } from "../../components/Explicit";
 import { Icon } from "../../icons/Icon";
 import { useTranslation, type TFunction } from "../../ports/i18n";
+import { useNotes } from "../../ports/library";
 import { isSoundCloudId, usePlayerStore } from "../../ports/player";
 import type { SearchResult } from "../../ports/search";
 import { formatDuration } from "../entity/entityModel";
@@ -53,6 +54,7 @@ function SongRows({ songs, onActivate }: { songs: SearchResult[]; onActivate: (r
   const tracks = songs.map((song) => song.track!);
   const unavailable = useUnavailable(tracks);
   const menu = useTrackMenu();
+  const notes = useNotes((state) => state.byTrack);
 
   return (
     <>
@@ -68,6 +70,7 @@ function SongRows({ songs, onActivate }: { songs: SearchResult[]; onActivate: (r
               title={song.title}
               badge={songBadge(song, t)}
               subtitle={<ArtistLinks track={track} />}
+              note={notes[track.id]?.body}
               meta={formatDuration(track.durationMs)}
               extra={<DislikeButton track={track} />}
               active={track.id === currentId}

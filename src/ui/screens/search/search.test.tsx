@@ -74,6 +74,7 @@ vi.mock("../../ports/links", async (importOriginal) => {
   };
 });
 vi.mock("../../ports/library", () => ({
+  useNotes: Object.assign((select: (state: { byTrack: Record<string, never> }) => unknown) => select({ byTrack: {} }), { getState: () => ({ byTrack: {} }) }),
   playLibraryEntry: mocks.playEntry,
   useLikedTracks: () => ({ data: { tracks: mocks.liked, total: 2 }, isLoading: false }),
   usePlaylistsList: () => ({ data: { playlists: [], total: 0 }, isLoading: false }),

@@ -7,7 +7,7 @@ import { Flip } from "../../flip";
 import { Icon } from "../../icons/Icon";
 import { DislikeButton } from "../../recs/DislikeButton";
 import { useTranslation, type TFunction } from "../../ports/i18n";
-import { useIsTrackLiked, useListReorder } from "../../ports/library";
+import { useIsTrackLiked, useListReorder, useNotes } from "../../ports/library";
 import type { Track } from "../../ports/player";
 import { ArtistLinks } from "../../shell/ArtistLinks";
 import { useShellScroller } from "../../shell/scroller";
@@ -103,6 +103,7 @@ export function TrackList({
 }: TrackListProps): JSX.Element {
   const rowPx = numbered && hideArtists ? SHORT_ROW_PX : ROW_PX;
   const { t } = useTranslation();
+  const notes = useNotes((state) => state.byTrack);
   const scroller = useShellScroller();
   const listRef = useRef<HTMLDivElement>(null);
   const scrollMargin = useScrollMargin(listRef);
@@ -225,6 +226,7 @@ export function TrackList({
                 title={track.title}
                 badge={track.explicit ? <Explicit label={t("ui.entity.explicit")} /> : undefined}
                 subtitle={hideArtists ? undefined : subtitle ? subtitle(track) : <ArtistLinks track={track} />}
+                note={notes[track.id]?.body}
                 meta={formatDuration(track.durationMs)}
                 extra={
                   <>

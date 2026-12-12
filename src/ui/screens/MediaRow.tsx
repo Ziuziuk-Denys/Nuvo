@@ -9,6 +9,7 @@ export interface MediaRowProps extends Omit<HTMLAttributes<HTMLDivElement>, "tit
   title: string;
   badge?: ReactNode;
   subtitle?: ReactNode;
+  note?: string;
   meta?: string;
   menuLabel?: string;
   onMenu?: (anchor: HTMLElement) => void;
@@ -29,6 +30,7 @@ export function MediaRow({
   title,
   badge,
   subtitle,
+  note,
   meta,
   menuLabel,
   onMenu,
@@ -85,7 +87,12 @@ export function MediaRow({
             {title}
           </span>
         )}
-        {subtitle ? <span className={styles.subtitle}>{subtitle}</span> : null}
+        {subtitle || note ? (
+          <span className={styles.subLine}>
+            {subtitle ? <span className={styles.subtitle}>{subtitle}</span> : null}
+            {note ? <span className={styles.note}>{note}</span> : null}
+          </span>
+        ) : null}
       </span>
       <span className={styles.end} onClick={stop} onKeyDown={stop}>
         {extra}

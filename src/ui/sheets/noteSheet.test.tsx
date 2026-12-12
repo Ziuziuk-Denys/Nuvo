@@ -9,6 +9,11 @@ import { NoteSheetHost, useNoteSheet } from "./NoteSheet";
 const mocks = vi.hoisted(() => ({ save: vi.fn(async () => undefined), clear: vi.fn(async () => undefined), notes: {} as Record<string, unknown> }));
 vi.mock("../ports/i18n", () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
 vi.mock("../ports/escape", () => ({ isEscapeGuarded: () => false }));
+vi.mock("../ports/covers", () => ({
+  useCoverLight: () => ({ color1: "rgb(0, 0, 0)", color2: "rgb(200, 100, 50)" }),
+  useCoverSrc: () => undefined,
+  coverSrc: () => "",
+}));
 vi.mock("../ports/library", () => ({
   MAX_NOTE_CHARS: 2000,
   saveNote: mocks.save,
@@ -40,31 +45,37 @@ const type = (value: string) =>
   });
 
 describe("NoteSheet", () => {
-  it("keeps Save off until the text changes, then saves the trimmed note", async () => {
+  it("saves the trimmed text on Done", async () => {
     act(() => useNoteSheet.getState().open(song));
-    const save = () => [...document.querySelectorAll("button")].find((b) => b.textContent === "ui.note.save")!;
-    expect(save().disabled).toBe(true);
     type("  heard it on a train ");
-    expect(save().disabled).toBe(false);
-    await press("ui.note.save");
+    await press("ui.note.done");
     expect(mocks.save).toHaveBeenCalledWith(song, "heard it on a train");
     expect(useNoteSheet.getState().track).toBeNull();
   });
 
-  it("opens with the saved text and can delete it", async () => {
+  it("closes without saving when nothing changed", async () => {
     mocks.notes = { t1: { trackId: "t1", body: "first" } };
     act(() => useNoteSheet.getState().open(song));
     expect(field().value).toBe("first");
-    await press("ui.note.remove");
-    expect(mocks.clear).toHaveBeenCalledWith("t1");
+    await press("ui.note.done");
+    expect(mocks.save).not.toHaveBeenCalled();
+    expect(mocks.clear).not.toHaveBeenCalled();
+    expect(useNoteSheet.getState().track).toBeNull();
   });
 
-  it("clears the note when the text is emptied and saved", async () => {
+  it("clears the note when the text is emptied", async () => {
     mocks.notes = { t1: { trackId: "t1", body: "first" } };
     act(() => useNoteSheet.getState().open(song));
     type("   ");
-    await press("ui.note.save");
+    await press("ui.note.done");
     expect(mocks.clear).toHaveBeenCalledWith("t1");
     expect(mocks.save).not.toHaveBeenCalled();
+  });
+
+  it("deletes a saved note from the bin button", async () => {
+    mocks.notes = { t1: { trackId: "t1", body: "first" } };
+    act(() => useNoteSheet.getState().open(song));
+    await act(async () => document.querySelector<HTMLButtonElement>('button[aria-label="ui.note.remove"]')!.click());
+    expect(mocks.clear).toHaveBeenCalledWith("t1");
   });
 });
