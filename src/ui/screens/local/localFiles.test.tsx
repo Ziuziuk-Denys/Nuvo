@@ -133,6 +133,14 @@ describe("LocalFiles", () => {
     expect(host.querySelector("h2")).toBeNull();
   });
 
+  it("opens as a song list when no file carries an album tag and nothing was chosen", () => {
+    localStorage.removeItem("nuvo.local.view");
+    mocks.roots = [{ id: 1, path: "/home/u/Music", status: "ok", files: 2, lastScanAt: 1 }];
+    mocks.items = [item(L("1"), "Loose one"), item(L("2"), "Loose two")];
+    render();
+    expect([...host.querySelectorAll("[data-rows] li")].map((li) => li.textContent)).toEqual(["Loose one", "Loose two"]);
+  });
+
   it("a folder's remove button removes that folder", async () => {
     mocks.roots = [{ id: 7, path: "/home/u/Music", status: "ok", files: 2, lastScanAt: 1 }];
     mocks.items = [];

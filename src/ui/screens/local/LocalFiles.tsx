@@ -45,14 +45,19 @@ export function LocalFiles({ query, sort = "artist" }: { query: string; sort?: L
   const scan = useLocalScan();
   const { items, loading, failed: tracksFailed, reload: reloadTracks } = useLocalTracks(query.trim());
   const [error, setError] = useState<string | null>(null);
-  const [view, setViewState] = useState<View>(() => (localStorage.getItem(VIEW_KEY) === "songs" ? "songs" : "albums"));
+  const [chosen, setChosen] = useState<View | null>(() => {
+    const stored = localStorage.getItem(VIEW_KEY);
+    return stored === "songs" || stored === "albums" ? stored : null;
+  });
   const [openKey, setOpenKey] = useState<string | null>(null);
   const setView = (next: View) => {
     localStorage.setItem(VIEW_KEY, next);
-    setViewState(next);
+    setChosen(next);
     setOpenKey(null);
   };
   const grouped = useMemo(() => groupAlbums(items), [items]);
+  // Until the person picks a view, music without album tags opens as a plain list
+  const view: View = chosen ?? (loading || grouped.albums.length > 0 ? "albums" : "songs");
   const openAlbum = grouped.albums.find((album) => album.key === openKey) ?? null;
   const tracks = useMemo(() => sortLocal(items.map(toPlayerTrack), sort), [items, sort]);
   const shown = useMemo(() => tracks.map((track, index) => ({ track, index })), [tracks]);
