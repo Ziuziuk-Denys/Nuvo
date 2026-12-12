@@ -956,6 +956,7 @@ pub fn delete(conn: &Connection, range: Option<(i64, i64)>) -> Result<i64, Store
              AND NOT EXISTS(SELECT 1 FROM playlist_items x WHERE x.track_id = d.track_id)
              AND NOT EXISTS(SELECT 1 FROM local_files x WHERE x.track_id = d.track_id)
              AND NOT EXISTS(SELECT 1 FROM track_trims x WHERE x.track_id = d.track_id)
+             AND NOT EXISTS(SELECT 1 FROM track_notes x WHERE x.track_id = d.track_id)
              AND NOT EXISTS(SELECT 1 FROM download_items x WHERE x.track_id = d.track_id)
              AND NOT EXISTS(SELECT 1 FROM suppressions x WHERE x.track_id = d.track_id)
              AND NOT EXISTS(SELECT 1 FROM cache_entries x WHERE x.track_id = d.track_id)

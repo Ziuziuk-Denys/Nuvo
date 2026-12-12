@@ -1,0 +1,79 @@
+.head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.headText {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.eyebrow,
+.songTitle,
+.songMeta {
+  overflow: hidden;
+  margin: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.eyebrow {
+  margin-bottom: 2px;
+  color: var(--n-ink-3);
+  font: var(--n-type-caption);
+  letter-spacing: var(--n-track-caption);
+}
+
+.songTitle {
+  color: var(--n-ink);
+  font: var(--n-type-heading);
+  letter-spacing: var(--n-track-title);
+}
+
+.songMeta {
+  color: var(--n-ink-2);
+  font: var(--n-type-caption);
+}
+
+.field {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 112px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--n-pop-hover);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--n-ink) 4%, transparent);
+  color: var(--n-ink);
+  font: var(--n-type-caption);
+  resize: vertical;
+  transition: background-color 150ms var(--n-ease-out);
+}
+
+.field:hover {
+  background: color-mix(in srgb, var(--n-ink) 10%, transparent);
+}
+
+.field:focus {
+  background: color-mix(in srgb, var(--n-ink) 12%, transparent);
+}
+
+.field::placeholder {
+  color: var(--n-ink-3);
+  opacity: 1;
+}
+
+.count {
+  margin: 0;
+  color: var(--n-ink-3);
+  font: var(--n-type-numeral);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .field {
+    transition: none;
+  }
+}

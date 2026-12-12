@@ -11,6 +11,7 @@ pub mod translate;
 pub mod recs;
 pub mod recognize;
 pub mod trims;
+pub mod notes;
 pub mod flags;
 pub mod imports;
 pub mod lastfm;

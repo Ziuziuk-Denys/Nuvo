@@ -48,6 +48,7 @@ export const WEB_REMIX_ATTEMPTS = 2;
 export const COOLDOWN_AFTER = 3;
 export const COOLDOWN_MS = 5 * 60 * 1000;
 export const CLIENT_BUDGET_MS = 3000;
+export const SIGNED_IN_COOLDOWN_AFTER = 2;
 export const HEDGE_MS = 1000;
 const MAX_LANES = 2;
 const FALLBACKS: ClientContext[] = [TVHTML5, VISIONOS, ANDROID_VR];
@@ -90,6 +91,8 @@ export function toSource(hit: StreamHit): YtSource {
 export class StreamResolver {
   private failures = 0;
   private coolingUntil = 0;
+  private signedInFailures = 0;
+  private signedInPausedUntil = 0;
   private lastWebRemixError = "";
   private down = new Map<string, string>();
   private lastGood: string | null = null;
@@ -111,6 +114,8 @@ export class StreamResolver {
   reset(): void {
     this.failures = 0;
     this.coolingUntil = 0;
+    this.signedInFailures = 0;
+    this.signedInPausedUntil = 0;
     this.down.clear();
     this.lastGood = null;
     this.perTrack.clear();
@@ -129,12 +134,19 @@ export class StreamResolver {
     if (!videoId) throw new YtError("bad-id");
     throwIfAborted(signal);
 
-    if (this.deps.signedIn?.enabled()) {
+    if (this.deps.signedIn?.enabled() && Date.now() >= this.signedInPausedUntil) {
       try {
-        return await this.deps.signedIn.resolve(videoId, options, signal);
+        const source = await this.deps.signedIn.resolve(videoId, options, signal);
+        this.signedInFailures = 0;
+        return source;
       } catch (error) {
         if (isAbortError(error) || signal.aborted) throw error;
         this.deps.log?.(`[youtube] signed-in playback failed: ${describe(error).code}`);
+        this.signedInFailures += 1;
+        if (this.signedInFailures >= SIGNED_IN_COOLDOWN_AFTER) {
+          this.signedInPausedUntil = Date.now() + COOLDOWN_MS;
+          this.signedInFailures = 0;
+        }
       }
     }
 

@@ -65,6 +65,7 @@ export class SignInOffer {
       for (;;) {
         this.set({ phase: "asking" });
         const code = await this.account.beginSignIn(signal);
+        if (signal.aborted) return;
         this.set({ phase: "waiting", code });
         try {
           await this.account.awaitSignIn(code, signal);
