@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type JSX, type KeyboardEvent } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
+import { Chip } from "../../components/Chip";
 import { LAYER_ATTRIBUTE, trapTab, useLayer } from "../../components/layers";
 import { Icon } from "../../icons/Icon";
 import { DURATION_MS, EASE, entranceDelayMs, seconds } from "../../motion";
@@ -120,11 +121,7 @@ function NewCard({ index }: { index: number }): JSX.Element {
     <motion.div layout="position" className={styles.card} {...fade(index)}>
       <button type="button" className={styles.pick} data-profile-card="" aria-label={t("ui.profiles.new")} onClick={() => setDraft("")}>
         <span className={styles.blank}>
-          {[0, 1, 2, 3].map((slot) => (
-            <span key={slot} className={styles.blankTile} data-slot={slot}>
-              {slot === 3 ? <Icon name="add" size={26} /> : null}
-            </span>
-          ))}
+          <Icon name="add" size={26} />
         </span>
       </button>
       {draft !== null ? (
@@ -239,14 +236,13 @@ export function ProfilePicker(): JSX.Element {
             {profiles.list.length < MAX_PROFILES ? <NewCard index={profiles.list.length + 1} /> : null}
           </div>
           <motion.footer className={styles.foot} {...fade(profiles.list.length + 2)}>
-            <button type="button" className={styles.manage} aria-pressed={managing} onClick={() => setManaging(!managing)}>
+            <Chip active={managing} onClick={() => setManaging(!managing)}>
               {managing ? t("ui.profiles.done") : t("ui.profiles.manage")}
-            </button>
+            </Chip>
             {managing ? (
-              <button type="button" className={styles.manage} aria-pressed={profiles.askAtStart} onClick={() => void setAskAtStart(!profiles.askAtStart)}>
-                {profiles.askAtStart ? <Icon name="check" size={16} /> : null}
+              <Chip active={profiles.askAtStart} onClick={() => void setAskAtStart(!profiles.askAtStart)}>
                 {t("ui.profiles.ask_at_start")}
-              </button>
+              </Chip>
             ) : null}
           </motion.footer>
         </motion.div>

@@ -139,62 +139,15 @@
 
 .blank {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3px;
+  place-items: center;
   width: 192px;
   height: 192px;
-}
-
-.blankTile {
-  display: grid;
-  place-items: center;
-  background: color-mix(in srgb, var(--n-ink) 7%, transparent);
-  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--n-ink) 22%, transparent);
-  border-radius: 8px;
-}
-
-.blankTile[data-slot="0"] {
-  border-top-left-radius: 26px;
-}
-
-.blankTile[data-slot="1"] {
-  border-top-right-radius: 26px;
-}
-
-.blankTile[data-slot="2"] {
-  border-bottom-left-radius: 26px;
-}
-
-.blankTile[data-slot="3"] {
-  border-bottom-right-radius: 26px;
+  border-radius: 26px;
+  background: var(--n-fill);
 }
 
 .foot {
   display: flex;
   align-items: center;
   gap: 18px;
-}
-
-.manage {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 9px 18px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--n-ink) 28%, transparent);
-  transition: background-color var(--n-t-quick) var(--n-ease-out);
-}
-
-.manage:hover,
-.manage:focus-visible,
-.manage[aria-pressed="true"] {
-  outline: none;
-  background: color-mix(in srgb, var(--n-ink) 10%, transparent);
 }
