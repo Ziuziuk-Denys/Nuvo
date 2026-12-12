@@ -116,6 +116,20 @@ describe("sign-in offer", () => {
     expect(profile).not.toHaveBeenCalled();
   });
 
+  it("a code that arrives after Not now does not reopen the sheet", async () => {
+    const fake = fakeAccount();
+    let deliver: (value: DeviceCode) => void = () => undefined;
+    fake.account.beginSignIn = () => new Promise<DeviceCode>((resolve) => (deliver = resolve));
+    const offer = new SignInOffer(fake.account, () => undefined);
+    offer.open("settings");
+    await flush();
+    expect(offer.state.phase).toBe("asking");
+    offer.notNow();
+    deliver(code("LATE"));
+    await flush();
+    expect(offer.state.phase).toBe("closed");
+  });
+
   it("notNow() while closed does nothing", async () => {
     const fake = fakeAccount();
     const offer = new SignInOffer(fake.account, () => undefined);
