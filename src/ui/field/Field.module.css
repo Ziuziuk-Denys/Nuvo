@@ -85,3 +85,17 @@
   inset: 0;
   background: #000;
 }
+
+:global([data-float][data-ink="light"]) {
+  --n-ink: #fff;
+  --n-ink-2: rgba(255, 255, 255, 0.84);
+  --n-ink-3: rgba(255, 255, 255, 0.58);
+  color: var(--n-ink);
+}
+
+:global([data-float][data-ink="dark"]) {
+  --n-ink: #101320;
+  --n-ink-2: rgba(16, 19, 32, 0.84);
+  --n-ink-3: rgba(16, 19, 32, 0.56);
+  color: var(--n-ink);
+}

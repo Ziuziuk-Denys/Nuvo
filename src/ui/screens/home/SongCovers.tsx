@@ -31,9 +31,11 @@ function SongCard({ track, size, index, onPlay, onContextMenu }: SongCardProps):
     <div className={shelf.card} style={{ ...order(index), width: size }} data-song={track.id} onContextMenu={onContextMenu}>
       <button type="button" className={`${styles.card} ${styles.play}`} onClick={onPlay}>
         <Cover src={track.coverUrl} size={size} />
-        <span className={shelf.name}>{track.title}</span>
+        <span className={shelf.name} data-float="">
+          {track.title}
+        </span>
       </button>
-      <span className={shelf.subtitle}>
+      <span className={shelf.subtitle} data-float="">
         <ArtistLinks track={track} />
       </span>
     </div>
@@ -95,8 +97,12 @@ export function ArtistLead({ name, cover, size, onPlay }: { name: string; cover:
   return (
     <button type="button" className={`${shelf.card} ${styles.card} ${styles.lead}`} style={{ width: size }} data-lead onClick={onPlay}>
       <Cover src={cover} size={size} shape="circle" />
-      <span className={shelf.name}>{name}</span>
-      <span className={shelf.subtitle}>{t("ui.home.more_like_line")}</span>
+      <span className={shelf.name} data-float="">
+        {name}
+      </span>
+      <span className={shelf.subtitle} data-float="">
+        {t("ui.home.more_like_line")}
+      </span>
     </button>
   );
 }
