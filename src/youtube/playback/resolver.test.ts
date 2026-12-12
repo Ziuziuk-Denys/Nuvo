@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { CLIENT_BUDGET_MS, HEDGE_MS, StreamResolver } from "./resolver";
+import { CLIENT_BUDGET_MS, COOLDOWN_MS, HEDGE_MS, SIGNED_IN_COOLDOWN_AFTER, StreamResolver } from "./resolver";
 import { fallbackAttempt } from "./attempts";
 import { PlayerScript } from "./player";
 import { ipcWorker } from "./worker";
@@ -673,5 +673,23 @@ describe("cold worker", () => {
     worker.isReady = () => Promise.reject(new Error("ipc"));
     const source = await resolver.resolve({ id: ID }, { progressive: true }, signal());
     expect(source.servedBy).toBe("WEB_REMIX");
+  });
+});
+
+describe("playing through the account", () => {
+  it("stops trying the account path for a while after repeated failures", async () => {
+    const h = harness();
+    streamRoutes(h.fake);
+    const deps = playbackDeps(h.fake, h.yt, new FakeWorker());
+    const resolve = vi.fn().mockRejectedValue(new Error("sabr down"));
+    const resolver = new StreamResolver({ ...deps, signedIn: { enabled: () => true, resolve } });
+    h.fake.innertube("player", ok(251), undefined, WWW);
+    for (let i = 0; i < SIGNED_IN_COOLDOWN_AFTER + 2; i += 1) {
+      await resolver.resolve({ id: `yt:${ID}` }, { progressive: true }, signal());
+    }
+    expect(resolve).toHaveBeenCalledTimes(SIGNED_IN_COOLDOWN_AFTER);
+    vi.setSystemTime(COOLDOWN_MS + 1);
+    await resolver.resolve({ id: `yt:${ID}` }, { progressive: true }, signal());
+    expect(resolve).toHaveBeenCalledTimes(SIGNED_IN_COOLDOWN_AFTER + 1);
   });
 });
