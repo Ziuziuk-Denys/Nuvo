@@ -90,11 +90,13 @@ describe("discord presence", () => {
     expect(connect).not.toHaveBeenCalled();
   });
 
-  it("80 socket candidates in order", () => {
+  it("160 socket candidates in order", () => {
     const list = socketCandidates({ XDG_RUNTIME_DIR: "/run/user/1000" }, "linux");
-    expect(list).toHaveLength(80);
+    expect(list).toHaveLength(160);
     expect(list.slice(0, 2)).toEqual(["/run/user/1000/discord-ipc-0", "/run/user/1000/discord-ipc-1"]);
     expect(list[10]).toBe("/run/user/1000/app/com.discordapp.Discord/discord-ipc-0");
+    expect(list).toContain("/run/user/1000/app/io.github.equicord.equibop/discord-ipc-0");
+    expect(list).toContain("/run/user/1000/app/app.legcord.Legcord/discord-ipc-3");
     expect(list.at(-1)).toBe("/tmp/.flatpak/dev.vencord.Vesktop/xdg-run/discord-ipc-9");
   });
 
@@ -105,7 +107,7 @@ describe("discord presence", () => {
   });
 
   it("a TMPDIR equal to /tmp adds no duplicates", () => {
-    expect(socketCandidates({ TMPDIR: "/tmp/" }, "linux")).toHaveLength(40);
+    expect(socketCandidates({ TMPDIR: "/tmp/" }, "linux")).toHaveLength(80);
   });
 
   it.skipIf(process.platform === "win32")("finds a client listening under TMPDIR", async () => {
