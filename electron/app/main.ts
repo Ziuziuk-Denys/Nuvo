@@ -80,7 +80,7 @@ import { probeWatcher, TrayController, trayIconStyle, trayWanted, type TrayItemI
 import { RateGate, RefusalLog, validateBindings, validateIcon, validateNotchAction, validateNotice, validateSurfaceState } from "./validate";
 import { ICON_FRAMES, writeIco } from "./windowIcon";
 import { nextZoom, zoomKey } from "./zoom";
-import { activateWindow, DEFAULT_SIZE, frameOptions, MIN_SIZE, navigationDecision, onScreenBounds } from "./windowRules";
+import { activateWindow, DEFAULT_SIZE, fitZoomLevel, frameOptions, MIN_SIZE, navigationDecision, onScreenBounds } from "./windowRules";
 
 export interface YoutubeService {
   dispose(): void;
@@ -210,6 +210,11 @@ export function runMain(startYoutube: StartYoutubeService | null): void {
         win.show();
         win.focus();
       });
+      const applyZoom = (level = settings.value.zoomLevel) => {
+        const [width, height] = win.getContentSize();
+        win.webContents.setZoomLevel(level + fitZoomLevel({ width, height }));
+      };
+      win.on("resize", () => applyZoom());
       win.on("show", () => tray?.sync());
       win.on("hide", () => tray?.sync());
       win.webContents.on("console-message", (event) => {
@@ -219,7 +224,7 @@ export function runMain(startYoutube: StartYoutubeService | null): void {
       const createdAt = Date.now();
       win.webContents.on("did-start-loading", () => startWatch.loadStarted());
       // file:// pages keep no zoom of their own, so every load starts at the kept level
-      win.webContents.on("did-finish-load", () => win.webContents.setZoomLevel(settings.value.zoomLevel));
+      win.webContents.on("did-finish-load", () => applyZoom());
       win.webContents.on("did-fail-load", (_event, code, _description, _url, isMainFrame) => {
         if (countsAsFailedStart(code, isMainFrame)) startWatch.failed();
       });
@@ -231,7 +236,7 @@ export function runMain(startYoutube: StartYoutubeService | null): void {
         const zoom = zoomKey(input);
         if (zoom) {
           const level = nextZoom(settings.value.zoomLevel, zoom);
-          win.webContents.setZoomLevel(level);
+          applyZoom(level);
           settings.setZoom(level);
           event.preventDefault();
           return;
