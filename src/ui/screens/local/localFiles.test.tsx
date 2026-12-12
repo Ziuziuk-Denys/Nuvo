@@ -45,6 +45,7 @@ vi.mock("../../ports/localFiles", () => ({
       : null,
 }));
 vi.mock("../entity/EntityTracks", () => ({
+  entityPlayback: () => ({ playAll: vi.fn(), shuffle: vi.fn(), play: vi.fn() }),
   EntityTracks: (props: { tracks: Array<{ id: string; title: string }>; unavailable: (t: { id: string }) => string | null; onPlay: (t: unknown) => void }) => (
     <ul data-rows="">
       {props.tracks.map((track) => (
@@ -55,7 +56,8 @@ vi.mock("../entity/EntityTracks", () => ({
     </ul>
   ),
 }));
-vi.mock("../../ports/player", () => ({ playerEngine: { playTrack: mocks.playTrack } }));
+vi.mock("../../ports/player", () => ({ playerEngine: { playTrack: mocks.playTrack, clearQueue: vi.fn(), playShuffled: vi.fn() }, usePlayerStore: () => null }));
+vi.mock("../../ports/covers", () => ({ coverSrc: () => "", useCoverLight: () => ({ color1: "rgb(0, 0, 0)", color2: "rgb(200, 100, 50)" }) }));
 vi.mock("../../ports/i18n", () => ({
   useTranslation: () => ({ t: (key: string, vars?: Record<string, unknown>) => (vars ? `${key} ${JSON.stringify(vars)}` : key) }),
 }));
@@ -66,6 +68,7 @@ beforeEach(() => {
   mocks.rootsFailed = false;
   mocks.tracksFailed = false;
   mocks.loading = false;
+  localStorage.setItem("nuvo.local.view", "songs");
   mocks.reloadRoots.mockClear();
   mocks.reloadTracks.mockClear();
   host = document.createElement("div");
@@ -85,8 +88,9 @@ const render = () =>
       </MemoryRouter>,
     ),
   );
-const item = (id: string, title: string, unsupported?: string) => ({
-  track: { id, title, artists: "A", coverUrl: "", durationMs: 1000 },
+const item = (id: string, title: string, unsupported?: string, album?: string) => ({
+  track: { id, title, artists: "A", coverUrl: "", durationMs: 1000, ...(album ? { album: { id: "", title: album } } : {}) },
+  tags: { albumArtist: null, trackNo: null, discNo: null, year: null },
   codec: "flac",
   lossless: true,
   unsupported: unsupported ?? null,
@@ -113,6 +117,28 @@ describe("LocalFiles", () => {
     expect(rows[1].dataset.unavailable).toBe("ui.local.unsupported_alac");
     act(() => (rows[0] as HTMLElement).click());
     expect(mocks.playTrack).toHaveBeenCalledWith(expect.objectContaining({ id: L("1") }), [expect.objectContaining({ id: L("1") })], "local:library", "");
+  });
+
+  it("shows albums first and opens one with its songs in order", () => {
+    localStorage.removeItem("nuvo.local.view");
+    mocks.roots = [{ id: 1, path: "/home/u/Music", status: "ok", files: 3, lastScanAt: 1 }];
+    mocks.items = [item(L("1"), "First", undefined, "Ram"), item(L("2"), "Second", undefined, "Ram"), item(L("3"), "Loose")];
+    render();
+    const tile = [...host.querySelectorAll("button")].find((b) => b.textContent?.includes("Ram"))!;
+    expect(host.textContent).toContain("ui.local.no_album");
+    act(() => tile.click());
+    expect(host.querySelector("h2")?.textContent).toBe("Ram");
+    expect([...host.querySelectorAll("[data-rows] li")].map((li) => li.textContent)).toEqual(["First", "Second"]);
+    act(() => [...host.querySelectorAll("button")].find((b) => b.textContent?.includes("ui.local.back_to_albums"))!.click());
+    expect(host.querySelector("h2")).toBeNull();
+  });
+
+  it("opens as a song list when no file carries an album tag and nothing was chosen", () => {
+    localStorage.removeItem("nuvo.local.view");
+    mocks.roots = [{ id: 1, path: "/home/u/Music", status: "ok", files: 2, lastScanAt: 1 }];
+    mocks.items = [item(L("1"), "Loose one"), item(L("2"), "Loose two")];
+    render();
+    expect([...host.querySelectorAll("[data-rows] li")].map((li) => li.textContent)).toEqual(["Loose one", "Loose two"]);
   });
 
   it("a folder's remove button removes that folder", async () => {

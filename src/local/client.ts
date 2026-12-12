@@ -39,6 +39,14 @@ export interface LocalTrackView {
   lossless: boolean;
   unsupported: string | null;
   hasLyrics: boolean;
+  tags: LocalTags;
+}
+
+export interface LocalTags {
+  albumArtist: string | null;
+  trackNo: number | null;
+  discNo: number | null;
+  year: number | null;
 }
 
 export interface DownloadView {
@@ -54,12 +62,17 @@ export interface DownloadView {
   createdAt: number;
 }
 
-interface RawItem extends Omit<LocalTrackView, "track" | "unsupported"> {
+interface RawItem extends Omit<LocalTrackView, "track" | "unsupported" | "tags"> {
   track: unknown;
   unsupported?: string;
 }
 
 const PAGE = 500;
+
+function tagsOf(snapshot: unknown): LocalTags {
+  const local = (snapshot as { local?: Partial<LocalTags> } | null)?.local ?? {};
+  return { albumArtist: local.albumArtist ?? null, trackNo: local.trackNo ?? null, discNo: local.discNo ?? null, year: local.year ?? null };
+}
 
 export function createLocalClient(base: string, doFetch: typeof fetch = (input, init) => fetch(input, init)) {
   const get = async <T>(path: string, signal?: AbortSignal): Promise<T> => {
@@ -78,7 +91,7 @@ export function createLocalClient(base: string, doFetch: typeof fetch = (input, 
     const page = await get<{ items: RawItem[]; nextCursor: string | null; total: number }>(`/v1/local/tracks?${params}`, signal);
     const items = page.items.flatMap((item) => {
       const track = fromSnapshot(item.track);
-      return track ? [{ ...item, track, unsupported: item.unsupported ?? null }] : [];
+      return track ? [{ ...item, track, unsupported: item.unsupported ?? null, tags: tagsOf(item.track) }] : [];
     });
     return { items, nextCursor: page.nextCursor, total: page.total };
   };

@@ -934,7 +934,18 @@
       "scan_truncated": "Too many files: only the first ones are listed",
       "scan_polling": "Checking the folders every few minutes",
       "scan_watching_one": "Watching {count} folder",
-      "scan_watching_other": "Watching {count} folders"
+      "scan_watching_other": "Watching {count} folders",
+      "view_label": "Local music view",
+      "view_albums": "Albums",
+      "view_songs": "Songs",
+      "back_to_albums": "Albums",
+      "songs_one": "{count} song",
+      "songs_other": "{count} songs",
+      "minutes": "{minutes} min",
+      "various": "Various artists",
+      "no_album_one": "{count} song has no album tag",
+      "no_album_other": "{count} songs have no album tag",
+      "show_songs": "Show them"
     },
     "lock": {
       "count_one": "{count} word",

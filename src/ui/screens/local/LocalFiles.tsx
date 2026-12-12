@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type JSX } from "react";
 import { EmptyState } from "../../components/EmptyState";
+import { Tabs } from "../../components/Tabs";
 import { Icon } from "../../icons/Icon";
 import { useTranslation, type TFunction } from "../../ports/i18n";
 import {
@@ -19,6 +20,11 @@ import look from "../look.module.css";
 import { isMusicFile, useAddMusic } from "./addMusic";
 import styles from "./LocalFiles.module.css";
 import { sortLocal, type LibrarySort } from "../library/libraryModel";
+import { groupAlbums } from "./albums";
+import { AlbumGrid, AlbumPage } from "./LocalAlbums";
+
+const VIEW_KEY = "nuvo.local.view";
+type View = "albums" | "songs";
 
 type Skipped = NonNullable<ReturnType<typeof skippedSummary>>;
 
@@ -39,6 +45,20 @@ export function LocalFiles({ query, sort = "artist" }: { query: string; sort?: L
   const scan = useLocalScan();
   const { items, loading, failed: tracksFailed, reload: reloadTracks } = useLocalTracks(query.trim());
   const [error, setError] = useState<string | null>(null);
+  const [chosen, setChosen] = useState<View | null>(() => {
+    const stored = localStorage.getItem(VIEW_KEY);
+    return stored === "songs" || stored === "albums" ? stored : null;
+  });
+  const [openKey, setOpenKey] = useState<string | null>(null);
+  const setView = (next: View) => {
+    localStorage.setItem(VIEW_KEY, next);
+    setChosen(next);
+    setOpenKey(null);
+  };
+  const grouped = useMemo(() => groupAlbums(items), [items]);
+  // Until the person picks a view, music without album tags opens as a plain list
+  const view: View = chosen ?? (loading || grouped.albums.length > 0 ? "albums" : "songs");
+  const openAlbum = grouped.albums.find((album) => album.key === openKey) ?? null;
   const tracks = useMemo(() => sortLocal(items.map(toPlayerTrack), sort), [items, sort]);
   const shown = useMemo(() => tracks.map((track, index) => ({ track, index })), [tracks]);
   const reasons = useMemo(() => new Map(items.flatMap((item) => (item.unsupported ? [[item.track.id, item.unsupported] as const] : []))), [items]);
@@ -145,14 +165,43 @@ export function LocalFiles({ query, sort = "artist" }: { query: string; sort?: L
           </button>
         </p>
       ) : null}
-      <div className={styles.rows} aria-busy={loading ? "true" : undefined}>
-        <EntityTracks
-          shown={shown}
-          tracks={tracks}
-          unavailable={unavailable}
-          onPlay={(track) => void playerEngine.playTrack(track, playable, "local:library", "")}
+      {openAlbum ? null : (
+        <Tabs
+          label={t("ui.local.view_label")}
+          value={view}
+          onChange={setView}
+          items={[
+            { id: "albums", label: t("ui.local.view_albums") },
+            { id: "songs", label: t("ui.local.view_songs") },
+          ]}
         />
-      </div>
+      )}
+      {view === "albums" && openAlbum ? (
+        <AlbumPage album={openAlbum} unavailable={unavailable} onBack={() => setOpenKey(null)} />
+      ) : view === "albums" ? (
+        <>
+          <div className={styles.rows} aria-busy={loading ? "true" : undefined}>
+            <AlbumGrid albums={grouped.albums} onOpen={setOpenKey} />
+          </div>
+          {grouped.singles.length ? (
+            <p className={styles.line}>
+              {t("ui.local.no_album", { count: grouped.singles.length })}{" "}
+              <button type="button" className={`${look.pill} ${look.glass}`} onClick={() => setView("songs")}>
+                {t("ui.local.show_songs")}
+              </button>
+            </p>
+          ) : null}
+        </>
+      ) : (
+        <div className={styles.rows} aria-busy={loading ? "true" : undefined}>
+          <EntityTracks
+            shown={shown}
+            tracks={tracks}
+            unavailable={unavailable}
+            onPlay={(track) => void playerEngine.playTrack(track, playable, "local:library", "")}
+          />
+        </div>
+      )}
     </div>
   );
 }
