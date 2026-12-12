@@ -60,6 +60,10 @@
   padding: 14px 0 16px;
 }
 
+.block[data-headless] {
+  padding: 4px 0;
+}
+
 .rowIcon {
   display: flex;
   flex: none;
