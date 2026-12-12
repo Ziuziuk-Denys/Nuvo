@@ -19,45 +19,20 @@ Nuvo is a free, open-source music player for Linux, Windows and macOS. It plays 
 
 <img src=".github/readme/motion/scene.webp" width="100%" alt="Nuvo Scene: the words of the song land as they are sung">
 
-## New in 0.5.1
+## New in 0.5.3
 
-<div align="center">
 
-**Artist pages.** An edge-to-edge photo, the latest release, popular songs and what you played, one click from any artist's name.
 
-</div>
+- Local music shows as albums, grouped by the album tag. Each album has its own page, and the albums also sit in Library next to the ones you saved
+- The first screen, an empty Library and the command palette offer a whole music folder, not only single files
+- Notes on songs: Add a note in a song's menu opens a small sheet beside the cover. Notes stay on your computer
+- Plays can go to ListenBrainz as well as Last.fm, together or alone. A service that is down never holds the other back
+- A profile picker in the top bar. Profiles share one library for now; separate libraries come later
+- Text that sits on your wallpaper picks light or dark by what is behind it, and Fade and Blur start from a small minimum when a picture is too busy
+- The share link sheet looks like the regular import sheet, and an import can go into one of your own playlists
+- A slow YouTube account path is dropped after four seconds and the song plays the normal way
 
-<picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/shots/artist-dark.webp"><img src=".github/readme/shots/artist-light.webp" width="100%" alt="The Tame Impala page in Nuvo: the photo behind the name, the latest album and popular songs"></picture>
-
-<br>
-
-<div align="center">
-
-**Search.** Ctrl K answers while you type. The filter above the list picks songs, artists, albums or playlists.
-
-</div>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/shots/search-dark.webp"><img src=".github/readme/shots/search-light.webp" width="100%" alt="The search palette over Home: Tame Impala as the top result, songs, albums and the filter"></picture>
-
-<br>
-
-<div align="center">
-
-**Karaoke.** The controls fade while a song plays and come back with the pointer.
-
-</div>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/shots/karaoke-dark.webp"><img src=".github/readme/shots/karaoke-light.webp" width="100%" alt="The karaoke view with the cover, calm controls and the sung line lit"></picture>
-
-- Artist names open the artist: in search, song rows, the queue, the player and karaoke. The new artist page has an edge-to-edge photo, the latest release, popular songs, similar artists and what you played
-- Search answers while you type, and the suggestions keep their place. A filter above the list picks songs, artists, albums or playlists; Tab moves through it in Ctrl K
-- Karaoke rests while a song plays: the cover, the title and a short line stay, and the pointer or any key brings the controls back. Settings, Lyrics, Karaoke controls keeps them always visible
-- A new Notch: lyrics and up next are pages behind the cover, with dislike and add to playlist. On Windows its buttons work again after it was hidden and shown
-- Your own photo or video as the Scene background plays in the live Scene and stays after a restart
-- A new side navigation: a rail beside the page with search and your pins, Back and Forward, and names on request. Alt Left and Alt Right work too
-- A Poster scene keeps its cover whole after a seek back or a song change
-
-The full list is in [the release notes](https://github.com/Ziuziuk-Denys/Nuvo/releases/tag/v0.5.1).
+The full list is in [the release notes](https://github.com/Ziuziuk-Denys/Nuvo/releases/tag/v0.5.3).
 
 ## See it
 
@@ -189,7 +164,7 @@ The full list is in [the release notes](https://github.com/Ziuziuk-Denys/Nuvo/re
 - Two editions with the same features. Standard is the default; Encrypted encrypts the database and the audio cache, with a 24-word recovery phrase and an optional passphrase for the key
 - A local API on a private socket with a token per launch
 - HTTP and SOCKS5 proxies with a login, and a connection check for each service
-- Last.fm scrobbling with your own API key, off until you turn it on
+- Last.fm and ListenBrainz scrobbling, each off until you turn it on. Last.fm needs your own API key
 - A Discord status with the song cover. On by default; turn it off in Settings, Discord
 - Nuvo asks github.com for a new version at launch, and every 4 hours while Update automatically is on. Turn off Check for updates at launch in Settings, Updates, and it asks only when you press Check now
 

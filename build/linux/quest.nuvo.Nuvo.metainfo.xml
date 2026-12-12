@@ -76,6 +76,18 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="0.5.3" date="2026-12-12">
+      <description>
+        <p>Notes, albums and ListenBrainz.</p>
+        <ul>
+          <li>Albums for music kept on disk, and a button to add a whole music folder</li>
+          <li>Notes on songs, stored only on your computer</li>
+          <li>Plays can go to ListenBrainz as well as Last.fm</li>
+          <li>A profile picker in the top bar</li>
+          <li>Text stays readable over a busy wallpaper</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.5.2" date="2026-11-25">
       <description>
         <p>A fennec and a pocket player.</p>
