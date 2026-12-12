@@ -1599,7 +1599,7 @@
       "title": "Note",
       "lead": "Only you see it. It stays on this device.",
       "placeholder": "Where you heard it, why it matters, anything",
-      "save": "Save",
+      "done": "Done",
       "remove": "Delete note",
       "failed": "Couldn't save the note"
     },

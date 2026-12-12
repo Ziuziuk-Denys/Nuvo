@@ -60,7 +60,7 @@ vi.mock("./HiddenLink", () => ({ HiddenLink: () => <p>hidden-link</p> }));
 vi.mock("./discover/DiscoverArc", () => ({ DiscoverArc: ({ tracks }: { tracks: unknown[] }) => <p data-discover-stub="">{tracks.length}</p> }));
 vi.mock("../../shell/navigate", () => ({ navigateWithTransition: (_navigate: unknown, to: string) => mocks.go(to) }));
 vi.mock("../../ports/library", () => ({
-  useNotes: { getState: () => ({ byTrack: {} }) },
+  useNotes: Object.assign((select: (state: { byTrack: Record<string, never> }) => unknown) => select({ byTrack: {} }), { getState: () => ({ byTrack: {} }) }),
   useLikedTrackCount: () => ({ data: mocks.library.liked, isLoading: false }),
   usePlaylistsList: () => ({
     data: { playlists: Array.from({ length: mocks.library.playlists }, () => ({ id: "p1", title: "Late night drive", trackCount: 300 })) },

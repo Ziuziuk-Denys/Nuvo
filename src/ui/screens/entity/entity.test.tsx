@@ -90,7 +90,7 @@ vi.mock("../../ports/recs", async (importOriginal) => ({
   setPlaylistExcluded: mocks.exclude,
 }));
 vi.mock("../../ports/library", () => ({
-  useNotes: { getState: () => ({ byTrack: {} }) },
+  useNotes: Object.assign((select: (state: { byTrack: Record<string, never> }) => unknown) => select({ byTrack: {} }), { getState: () => ({ byTrack: {} }) }),
   usePlaylist: () => ({
     data: {
       id: "p1",
