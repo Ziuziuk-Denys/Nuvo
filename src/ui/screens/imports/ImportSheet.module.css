@@ -5,11 +5,11 @@
   text-wrap: pretty;
 }
 
-/* two equal halves, so the thumb slides by its own width */
+/* equal parts, so the thumb slides by its own width */
 .segments {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(var(--segments, 2), 1fr);
   padding: 3px;
   border-radius: var(--n-r-pill);
   background: var(--n-pop-hover);
@@ -20,15 +20,36 @@
   top: 3px;
   bottom: 3px;
   left: 3px;
-  width: calc(50% - 3px);
+  width: calc((100% - 6px) / var(--segments, 2));
   border-radius: var(--n-r-pill);
   background: var(--n-lens);
   box-shadow: var(--n-lens-shadow);
   transition: transform 220ms var(--n-ease-out);
 }
 
-.segments[data-chosen="liked"] .thumb {
-  transform: translateX(100%);
+.segments .thumb {
+  transform: translateX(calc(var(--index, 0) * 100%));
+}
+
+.targetRow {
+  margin-top: 12px;
+}
+
+.picker {
+  width: 100%;
+  height: 36px;
+  margin-top: 12px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--n-r-pill);
+  background: var(--n-pop-hover);
+  color: var(--n-ink);
+  font: var(--n-type-body);
+  outline: none;
+}
+
+.picker:focus-visible {
+  background: var(--n-focus-fill);
 }
 
 .segment {

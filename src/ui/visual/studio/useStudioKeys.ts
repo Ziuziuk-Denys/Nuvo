@@ -24,6 +24,13 @@ export function useStudioKeys(keys: StudioKeys): void {
   });
 
   useEffect(() => {
+    let spaceTaken = false;
+    // a focused button would press itself when the key comes up and undo the pause
+    const onKeyUp = (event: KeyboardEvent) => {
+      if (event.key !== " " || !spaceTaken) return;
+      spaceTaken = false;
+      event.preventDefault();
+    };
     const onKey = (event: KeyboardEvent) => {
       // an open popover or menu keeps the keyboard
       if (event.defaultPrevented || typing(event.target) || document.querySelector(`[${LAYER_ATTRIBUTE}]`)) return;
@@ -38,7 +45,8 @@ export function useStudioKeys(keys: StudioKeys): void {
       if (mod || event.altKey) return;
       if (key === " ") {
         event.preventDefault();
-        void playerEngine.togglePlayPause();
+        spaceTaken = !event.repeat || spaceTaken;
+        if (!event.repeat) void playerEngine.togglePlayPause();
       } else if (key === "arrowleft" || key === "arrowright") {
         event.preventDefault();
         const step = (event.shiftKey ? BIG_STEP_MS : STEP_MS) * (key === "arrowleft" ? -1 : 1);
@@ -47,6 +55,10 @@ export function useStudioKeys(keys: StudioKeys): void {
       else if (key === "o") latest.current.markOut();
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("keyup", onKeyUp, true);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("keyup", onKeyUp, true);
+    };
   }, []);
 }

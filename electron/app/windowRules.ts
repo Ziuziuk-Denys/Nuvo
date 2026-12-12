@@ -1,5 +1,13 @@
 export const DEFAULT_SIZE = { width: 1200, height: 780 };
-export const MIN_SIZE = { width: 1100, height: 705 };
+export const LAYOUT_SIZE = { width: 1100, height: 705 };
+export const MIN_SIZE = { width: 660, height: 423 };
+const ZOOM_STEP = 1.2;
+
+// below the size the layout is drawn for, the whole page scales down, so a narrow screen never clips it
+export function fitZoomLevel(size: { width: number; height: number }): number {
+  const factor = Math.min(1, size.width / LAYOUT_SIZE.width, size.height / LAYOUT_SIZE.height);
+  return Math.log(Math.max(factor, MIN_SIZE.width / LAYOUT_SIZE.width)) / Math.log(ZOOM_STEP);
+}
 
 export type CloseDecision = "close" | "hide" | "quit";
 

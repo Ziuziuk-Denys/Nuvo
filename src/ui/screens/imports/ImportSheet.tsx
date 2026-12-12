@@ -1,5 +1,5 @@
 import { playlistHref } from "../../app/hrefs";
-import { useEffect, useEffectEvent, useId, useRef, useState, type JSX } from "react";
+import { useEffect, useEffectEvent, useId, useRef, useState, type CSSProperties, type JSX } from "react";
 import { Button } from "../../components/Button";
 import type { SheetAction } from "../../components/Sheet";
 import { Tabs } from "../../components/Tabs";
@@ -12,6 +12,14 @@ import glass from "../../sheets/GlassSheet.module.css";
 import { ImportPreview, type SongSearch } from "./ImportPreview";
 import styles from "./ImportSheet.module.css";
 
+type TargetChoice = "new" | "liked" | "playlist";
+
+const TARGET_LABEL = {
+  new: "ui.imports.target_new",
+  liked: "ui.imports.target_liked",
+  playlist: "ui.imports.target_playlist",
+} as const;
+
 export type ImportMode = "link" | "likes" | "file";
 
 type Phase =
@@ -23,6 +31,7 @@ type Phase =
   | { kind: "error"; error: unknown };
 
 export interface ImportSheetProps {
+  playlists?: ReadonlyArray<{ id: string; title: string }>;
   open: boolean;
   onClose(): void;
   actions: ImportActions;
@@ -38,6 +47,7 @@ export interface ImportSheetProps {
 const FILE_TYPES = ".csv,.json,.m3u,.m3u8,.xspf,.txt";
 
 export function ImportSheet({
+  playlists = [],
   open,
   onClose,
   actions,
@@ -59,7 +69,9 @@ export function ImportSheet({
   const text = texts[textMode];
   const setText = (value: string) => setTexts((current) => ({ ...current, [textMode]: value }));
   const [phase, setPhase] = useState<Phase>(initialLink ? { kind: "listing", count: 0 } : { kind: "idle" });
-  const [chosen, setChosen] = useState<"new" | "liked">("new");
+  const [chosen, setChosen] = useState<TargetChoice>("new");
+  const [pickedPlaylist, setPickedPlaylist] = useState("");
+  const playlistId = playlists.some((playlist) => playlist.id === pickedPlaylist) ? pickedPlaylist : (playlists[0]?.id ?? "");
   const reading = useRef<AbortController | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
   const headingId = useId();
@@ -108,7 +120,8 @@ export function ImportSheet({
     onStarted?.(summaries);
   };
 
-  const chosenTarget: ImportTarget | undefined = target ?? (chosen === "liked" ? { kind: "liked" } : undefined);
+  const chosenTarget: ImportTarget | undefined =
+    target ?? (chosen === "liked" ? { kind: "liked" } : chosen === "playlist" && playlistId ? { kind: "playlist", id: playlistId } : undefined);
 
   const post = (listing: Listing) => {
     setPhase({ kind: "posting" });
@@ -163,16 +176,25 @@ export function ImportSheet({
         { label: t("ui.imports.cancel"), onClick: reset },
         { label: t("ui.imports.import"), onClick: () => post(listing), primary: true },
       ];
-      footerStart = target ? null : (
-        <div className={`${styles.segments} ${glass.start}`} role="group" aria-label={t("ui.imports.target")} data-chosen={chosen}>
+      const kinds: readonly TargetChoice[] = playlists.length ? ["new", "liked", "playlist"] : ["new", "liked"];
+      const group = (
+        <div
+          className={`${styles.segments} ${glass.start}`}
+          role="group"
+          aria-label={t("ui.imports.target")}
+          style={{ "--segments": kinds.length, "--index": kinds.indexOf(chosen) } as CSSProperties}
+        >
           <span className={styles.thumb} aria-hidden="true" />
-          {(["new", "liked"] as const).map((kind) => (
+          {kinds.map((kind) => (
             <button key={kind} type="button" aria-pressed={chosen === kind} className={styles.segment} onClick={() => setChosen(kind)}>
-              {t(kind === "new" ? "ui.imports.target_new" : "ui.imports.target_liked")}
+              {t(TARGET_LABEL[kind])}
             </button>
           ))}
         </div>
       );
+      // two choices fit beside the buttons; three get a row of their own
+      const roomy = kinds.length > 2;
+      footerStart = target || roomy ? null : group;
       body = (
         <>
           <ImportPreview
@@ -182,6 +204,21 @@ export function ImportSheet({
             search={searchSongs}
             notice={listing.notice ? message(noticeMessage(listing.notice, listing.source)) : undefined}
           />
+          {roomy && !target ? <div className={styles.targetRow}>{group}</div> : null}
+          {chosen === "playlist" && !target ? (
+            <select
+              className={styles.picker}
+              aria-label={t("ui.imports.target_pick")}
+              value={playlistId}
+              onChange={(event) => setPickedPlaylist(event.target.value)}
+            >
+              {playlists.map((playlist) => (
+                <option key={playlist.id} value={playlist.id}>
+                  {playlist.title}
+                </option>
+              ))}
+            </select>
+          ) : null}
           <p className={glass.caption}>{t("ui.imports.honesty")}</p>
         </>
       );

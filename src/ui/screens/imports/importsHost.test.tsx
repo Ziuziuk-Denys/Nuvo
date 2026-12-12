@@ -36,6 +36,8 @@ const pendingStore = {
   clear: () => void daemon.clearPendingTrack(),
 };
 
+vi.mock("../../ports/library", () => ({ usePlaylistsList: () => ({ data: { playlists: [] } }) }));
+
 vi.mock("../../ports/importsRuntime", () => ({
   getImports: () => ({
     daemon,

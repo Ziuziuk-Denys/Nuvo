@@ -1,5 +1,29 @@
 .icon path {
-  transition: d var(--n-t-quick, 160ms) cubic-bezier(0.2, 0.7, 0.2, 1);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    opacity var(--n-t-quick, 160ms) cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform var(--n-t-quick, 160ms) cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.play {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.pause {
+  opacity: 0;
+  transform: scale(0.7);
+}
+
+.icon[data-playing] .play {
+  opacity: 0;
+  transform: scale(0.7);
+}
+
+.icon[data-playing] .pause {
+  opacity: 1;
+  transform: scale(1);
 }
 
 @media (prefers-reduced-motion: reduce) {
