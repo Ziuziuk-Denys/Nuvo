@@ -72,8 +72,7 @@
 }
 
 .pick[data-active] {
-  background: var(--n-lens);
-  box-shadow: var(--n-lens-shadow);
+  background: color-mix(in srgb, var(--n-ink) 14%, transparent);
 }
 
 .badge {

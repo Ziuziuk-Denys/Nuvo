@@ -1666,7 +1666,7 @@
     "profiles": {
       "switch": "Switch profile",
       "title": "Who is listening?",
-      "subtitle": "Each profile keeps its own library, likes and recommendations",
+      "subtitle": "Pick a profile to listen as",
       "default_name": "Main",
       "now": "Listening now",
       "new": "New profile",
