@@ -15,6 +15,7 @@ pub mod notes;
 pub mod flags;
 pub mod imports;
 pub mod lastfm;
+pub mod listenbrainz;
 pub mod youtube;
 pub mod soundcloud;
 pub mod spotify;

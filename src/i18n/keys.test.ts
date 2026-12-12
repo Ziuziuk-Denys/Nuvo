@@ -281,7 +281,14 @@ const LITERAL = new RegExp(`["'\`]((?:${NAMESPACES})\\.[A-Za-z0-9_]+(?:\\.[A-Za-
 const TEMPLATE = new RegExp(`\`((?:${NAMESPACES})\\.[A-Za-z0-9_.-]*)\\$\\{`, "g");
 const PLURAL = /_(?:zero|one|two|few|many|other|plural)$/;
 const CONCAT = new RegExp(`["'](?:${NAMESPACES})\\.[A-Za-z0-9_.-]*\\.["']\\s*\\+`);
-const COUNT_WITHOUT_FORMS = ["ui.local.scan_missing_many", "ui.recs.hidden.fades", "ui.bulk.selected", "artist.monthly_audience", "settings.lastfm.queued"];
+const COUNT_WITHOUT_FORMS = [
+  "ui.local.scan_missing_many",
+  "ui.recs.hidden.fades",
+  "ui.bulk.selected",
+  "artist.monthly_audience",
+  "settings.listenbrainz.queued",
+  "settings.lastfm.queued",
+];
 const EN_FORMS = ["_one", "_other"];
 const RU_FORMS = ["_one", "_few", "_many", "_other"];
 

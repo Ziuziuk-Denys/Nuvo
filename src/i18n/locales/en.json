@@ -2204,6 +2204,28 @@
       "refused": "Last.fm didn't accept the key or secret. Check them and try again.",
       "unreachable": "Couldn't reach Last.fm. Check the connection and try again."
     },
+    "listenbrainz": {
+      "signed_out_title": "Not connected",
+      "signed_out_description": "Paste your user token to connect",
+      "connect": "Connect",
+      "disconnect": "Disconnect",
+      "scrobbling": "Scrobbling",
+      "paused": "Paused",
+      "queued": "Queue: {count}",
+      "enabled": {
+        "title": "Send plays to ListenBrainz",
+        "description": "A song counts once it has played for half its length or 4 minutes"
+      },
+      "token": {
+        "title": "User token",
+        "description": "Copy it from your ListenBrainz settings page. Nuvo keeps it encrypted and only sends it to ListenBrainz.",
+        "label": "User token"
+      },
+      "get_token": "Open settings page",
+      "last_error": "Last send failed: {message}",
+      "refused": "ListenBrainz didn't accept this token. Check it and try again.",
+      "unreachable": "Couldn't reach ListenBrainz. Check the connection and try again."
+    },
     "discord": {
       "enabled": {
         "title": "Show what I'm listening to in Discord",
@@ -2343,6 +2365,11 @@
         "title": "Last.fm",
         "description": "Send what you play to Last.fm",
         "find": "scrobble, scrobbling, lastfm, history"
+      },
+      "listenbrainz": {
+        "title": "ListenBrainz",
+        "description": "Send what you play to ListenBrainz",
+        "find": "scrobble, scrobbling, listenbrainz, musicbrainz, history, open"
       },
       "discord": {
         "title": "Discord",

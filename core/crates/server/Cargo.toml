@@ -18,6 +18,7 @@ nuvo-crypto.workspace = true
 nuvo-fetch.workspace = true
 nuvo-import.workspace = true
 nuvo-lastfm.workspace = true
+nuvo-listenbrainz.workspace = true
 nuvo-local.workspace = true
 nuvo-lyrics.workspace = true
 nuvo-match.workspace = true

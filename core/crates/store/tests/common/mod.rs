@@ -38,6 +38,8 @@ pub const UNDO_STATS_MIGRATION: &str = "
 DROP INDEX play_events_started;
 ALTER TABLE play_events DROP COLUMN tz_offset_min;
 ALTER TABLE play_events DROP COLUMN source;
+DROP INDEX scrobble_queue_service_due;
+ALTER TABLE scrobble_queue DROP COLUMN service;
 ";
 
 pub const UNDO_OWNER_MIGRATIONS: &str = "
@@ -49,4 +51,6 @@ DROP TABLE imports;
 DROP INDEX playlist_items_track;
 DROP TABLE library_flags;
 DROP TABLE search_history;
+DROP INDEX scrobble_queue_service_due;
+ALTER TABLE scrobble_queue DROP COLUMN service;
 ";

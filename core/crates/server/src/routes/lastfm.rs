@@ -66,7 +66,7 @@ async fn update_settings(State(state): State<AppState>, JsonBody(body): JsonBody
             // A session belongs to the key that created it, and its plays must not reach another account.
             if changed {
                 scrobbler::clear_session(&tx)?;
-                scrobbles::clear_all(&tx)?;
+                scrobbles::clear_all(&tx, scrobbles::LASTFM)?;
             }
             if let Some(enabled) = enabled {
                 settings::set(&tx, settings::LASTFM_ENABLED, &json!(enabled))?;
@@ -126,7 +126,7 @@ async fn disconnect(State(state): State<AppState>) -> Result<Json<LastfmStatus>,
             .call(|c| {
                 let tx = c.unchecked_transaction()?;
                 scrobbler::clear_session(&tx)?;
-                scrobbles::clear_all(&tx)?;
+                scrobbles::clear_all(&tx, scrobbles::LASTFM)?;
                 tx.commit()?;
                 scrobbler::status(c)
             })

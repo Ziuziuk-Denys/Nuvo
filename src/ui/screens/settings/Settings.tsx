@@ -12,6 +12,7 @@ import { BackgroundSection, MotionSection, PlayerSection } from "./Customization
 import { DiscordSection } from "./DiscordSection";
 import { FontsGroup } from "./FontsGroup";
 import { LastfmSection } from "./LastfmSection";
+import { ListenBrainzSection } from "./ListenBrainzSection";
 import { NetworkSection } from "./NetworkSection";
 import { NotchSection } from "./NotchSection";
 import { BetweenSongsSection, LyricsSection, PlaybackSection, StartupSection } from "./PlaybackSection";
@@ -43,6 +44,7 @@ const CONTENT: Record<SectionId, () => JSX.Element | null> = {
   Shortcuts: ShortcutsSection,
   Youtube: YoutubeSection,
   Lastfm: LastfmSection,
+  Listenbrainz: ListenBrainzSection,
   Discord: DiscordSection,
   Privacy: PrivacySection,
   Storage: StorageSection,

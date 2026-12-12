@@ -40,10 +40,12 @@ fn word_timing_stored_before_sources_becomes_synced() {
     conn.execute_batch(
         "DROP TABLE lyrics_words;
          CREATE TABLE lyrics_words (track_id TEXT PRIMARY KEY, source_hash TEXT NOT NULL, model TEXT NOT NULL, content TEXT NOT NULL, created_at INTEGER NOT NULL);
-         INSERT INTO lyrics_words VALUES ('t', 'h', 'whisper-base', '<tt/>', 5);",
+         INSERT INTO lyrics_words VALUES ('t', 'h', 'whisper-base', '<tt/>', 5);
+         DROP INDEX scrobble_queue_service_due;
+         ALTER TABLE scrobble_queue DROP COLUMN service;",
     )
     .unwrap();
-    conn.pragma_update(None, "user_version", MIGRATIONS.len() as i64 - 2).unwrap();
+    conn.pragma_update(None, "user_version", MIGRATIONS.len() as i64 - 3).unwrap();
     drop(conn);
     let conn = open_connection(&dir.path().join("library.db"), &common::KEY, &dir.path().join("backups")).unwrap();
     let kept = Timing { source_hash: "h".into(), model: "whisper-base".into(), confidence: None, content: "<tt/>".into() };

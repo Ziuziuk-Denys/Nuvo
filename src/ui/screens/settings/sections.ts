@@ -27,6 +27,7 @@ export const SECTIONS: Record<SectionId, { labelKey: string; descKey: string; fi
   Shortcuts: section("shortcuts"),
   Youtube: section("youtube"),
   Lastfm: section("lastfm"),
+  Listenbrainz: section("listenbrainz"),
   Discord: section("discord"),
   Privacy: section("privacy"),
   Storage: section("storage"),
@@ -39,7 +40,7 @@ export const SECTION_GROUPS: { labelKey?: string; ids: SectionId[] }[] = [
   { ids: ["Language", "Startup", "Updates"] },
   { labelKey: "settings.groups.music", ids: ["Playback", "BetweenSongs", "Sound", "Spatial", "Lyrics"] },
   { labelKey: "settings.groups.look", ids: ["Theme", "Fonts", "Background", "Player", "Motion", "Notch", "Shortcuts"] },
-  { labelKey: "settings.groups.services", ids: ["Youtube", "Lastfm", "Discord"] },
+  { labelKey: "settings.groups.services", ids: ["Youtube", "Lastfm", "Listenbrainz", "Discord"] },
   { labelKey: "settings.groups.application", ids: ["Privacy", "Storage", "Network", "Tools", "About"] },
 ];
 

@@ -1892,6 +1892,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "nuvo-listenbrainz"
+version = "0.1.0"
+dependencies = [
+ "axum",
+ "reqwest",
+ "serde_json",
+ "thiserror 2.0.21",
+ "tokio",
+]
+
+[[package]]
 name = "nuvo-local"
 version = "0.1.0"
 dependencies = [
@@ -1987,6 +1998,7 @@ dependencies = [
  "nuvo-fetch",
  "nuvo-import",
  "nuvo-lastfm",
+ "nuvo-listenbrainz",
  "nuvo-local",
  "nuvo-lyrics",
  "nuvo-match",

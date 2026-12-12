@@ -7,6 +7,7 @@ use nuvo_crypto::{FallbackKeyStore, FileKeyStore, KeyringStore};
 use nuvo_fetch::tools::ToolEnv;
 use nuvo_fetch::update::RELEASE_URL;
 use nuvo_lastfm::LASTFM_URL;
+use nuvo_listenbrainz::LISTENBRAINZ_URL;
 use nuvo_lyrics::{AMLL_URL, LRCLIB_URL};
 use nuvo_recognize::{Pace, SHAZAM_URL};
 use nuvo_server::paths::Paths;
@@ -48,6 +49,7 @@ async fn main() -> ExitCode {
         amll_url: env("NUVO_CORE_AMLL_URL").unwrap_or_else(|| AMLL_URL.into()),
         shazam_url: shazam_url.unwrap_or_else(|| SHAZAM_URL.into()),
         lastfm_url: env("NUVO_CORE_LASTFM_URL").unwrap_or_else(|| LASTFM_URL.into()),
+        listenbrainz_url: env("NUVO_CORE_LISTENBRAINZ_URL").unwrap_or_else(|| LISTENBRAINZ_URL.into()),
         pace,
         exit_on_stdin_eof: env("NUVO_CORE_EXIT_ON_STDIN_EOF").is_some(),
         net_rewrite: None,

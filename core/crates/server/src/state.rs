@@ -12,6 +12,7 @@ use nuvo_fetch::tools::ToolEnv;
 use nuvo_fetch::bridge::Bridge;
 use nuvo_fetch::{FetchError, TIKTOK_URL, TikTok};
 use nuvo_lastfm::Lastfm;
+use nuvo_listenbrainz::ListenBrainz;
 use nuvo_lyrics::{Amll, Lrclib, MUSICBRAINZ_URL, MusicBrainz};
 use nuvo_net::Net;
 use nuvo_recognize::{Pace, Shazam};
@@ -43,6 +44,7 @@ pub struct Config {
     pub amll_url: String,
     pub shazam_url: String,
     pub lastfm_url: String,
+    pub listenbrainz_url: String,
     pub pace: Pace,
     pub exit_on_stdin_eof: bool,
     pub net_rewrite: Option<String>,
@@ -95,6 +97,7 @@ pub struct Inner {
     pub links: LinkCache,
     pub files: FileGrants,
     pub lastfm: Lastfm,
+    pub listenbrainz: ListenBrainz,
     pub net: Net,
     pub covers: Covers,
     soundcloud: SoundCloud,
@@ -254,6 +257,7 @@ impl AppState {
             links: LinkCache::default(),
             files: FileGrants::default(),
             lastfm: Lastfm::with_proxy(config.lastfm_url, Some(hook.clone())),
+            listenbrainz: ListenBrainz::with_proxy(config.listenbrainz_url, Some(hook.clone())),
             http: reqwest::Client::builder()
                 .user_agent("nuvo-core/0.1 (personal music player)")
                 .connect_timeout(Duration::from_secs(10))
