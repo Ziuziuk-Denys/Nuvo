@@ -1662,6 +1662,24 @@
       "menu_large": "Large",
       "menu_openApp": "Open Nuvo",
       "menu_close": "Put away"
+    },
+    "profiles": {
+      "switch": "Switch profile",
+      "title": "Who is listening?",
+      "subtitle": "Each profile keeps its own library, likes and recommendations",
+      "default_name": "Main",
+      "now": "Listening now",
+      "new": "New profile",
+      "new_hint": "Start from a few favourites",
+      "name_label": "Profile name",
+      "name_placeholder": "Name",
+      "create": "Create",
+      "manage": "Manage profiles",
+      "done": "Done",
+      "rename": "Rename",
+      "remove": "Remove",
+      "remove_confirm": "Tap again to remove",
+      "ask_at_start": "Ask at start"
     }
   },
   "appearance": {

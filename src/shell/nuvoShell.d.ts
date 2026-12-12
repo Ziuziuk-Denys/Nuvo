@@ -38,6 +38,16 @@ export interface DeeplinkTarget {
   type: "artist" | "album" | "playlist" | "track" | "share";
   id: string;
 }
+export interface ProfileEntry {
+  id: string;
+  name: string;
+  tiles: string[];
+}
+export interface ProfilesSettings {
+  active: string;
+  askAtStart: boolean;
+  list: ProfileEntry[];
+}
 export interface MainSettingsView {
   keepInTray: boolean;
   trayHintShown: boolean;
@@ -50,6 +60,7 @@ export interface MainSettingsView {
   discord: { enabled: boolean };
   proxy: { mode: "system" | "none" | "manual"; url?: string; username?: string; hasPassword: boolean; passwordStorable: boolean };
   appearance: { safe: boolean; failedStarts: number };
+  profiles: ProfilesSettings;
   proxyInForce?: string | null;
 }
 export interface UpdateView {

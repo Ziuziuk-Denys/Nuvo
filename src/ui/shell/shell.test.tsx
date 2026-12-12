@@ -64,6 +64,7 @@ vi.mock("../field/Field", () => ({ Field: () => <div data-testid="field" /> }));
 vi.mock("./island/Island", () => ({ Island: () => null }));
 vi.mock("../ports/importsRuntime", () => ({ bootImports: () => undefined, useImportSummaries: () => mocks.imports }));
 vi.mock("../ports/library", () => ({
+  useLikedTracks: () => ({ data: { tracks: [] }, isLoading: false }),
   livePins: (pins: unknown[]) => pins,
   usePlaylistsList: () => ({ data: { playlists: [] }, isFetched: false, isLoading: true, error: undefined }),
   useRailPinsStore: (select: (state: { pins: unknown[] }) => unknown) => select({ pins: mocks.railPins }),

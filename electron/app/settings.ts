@@ -12,6 +12,18 @@ export interface ProxySettings {
   passwordEnc?: string;
 }
 
+export interface ProfileEntry {
+  id: string;
+  name: string;
+  tiles: string[];
+}
+
+export interface ProfilesSettings {
+  active: string;
+  askAtStart: boolean;
+  list: ProfileEntry[];
+}
+
 export interface MainSettings {
   keepInTray: boolean;
   trayHintShown: boolean;
@@ -25,6 +37,7 @@ export interface MainSettings {
   zoomLevel: number;
   pocketOnTop: boolean;
   pocketPlace: PocketPlace | null;
+  profiles: ProfilesSettings;
 }
 
 export interface MainSettingsView extends Omit<MainSettings, "proxy"> {
@@ -36,6 +49,11 @@ export interface SafeStorageLike {
   encryptStringAsync(text: string): Promise<Buffer>;
   decryptStringAsync(data: Buffer): Promise<{ shouldReEncrypt: boolean; result: string }>;
 }
+
+export const MAIN_PROFILE = "main";
+export const MAX_PROFILES = 8;
+const MAX_PROFILE_NAME = 32;
+const MAX_TILE_LENGTH = 2048;
 
 export const DEFAULT_MAIN_SETTINGS: MainSettings = {
   keepInTray: false,
@@ -50,6 +68,7 @@ export const DEFAULT_MAIN_SETTINGS: MainSettings = {
   zoomLevel: 0,
   pocketOnTop: true,
   pocketPlace: null,
+  profiles: { active: MAIN_PROFILE, askAtStart: true, list: [{ id: MAIN_PROFILE, name: "", tiles: [] }] },
 };
 
 const MAX_USERNAME = 256;
@@ -75,6 +94,26 @@ export function validProxyUrl(url: string): boolean {
   }
 }
 
+// Profile ids are folder names later on, so they stay plain; "main" is the library that existed before profiles.
+export function validProfiles(raw: unknown): ProfilesSettings | null {
+  const value = raw as { active?: unknown; askAtStart?: unknown; list?: unknown } | null;
+  if (!value || typeof value.active !== "string" || typeof value.askAtStart !== "boolean" || !Array.isArray(value.list)) return null;
+  if (value.list.length < 1 || value.list.length > MAX_PROFILES) return null;
+  const seen = new Set<string>();
+  const list: ProfileEntry[] = [];
+  for (const entry of value.list as Partial<ProfileEntry>[]) {
+    if (typeof entry?.id !== "string" || !/^[a-z0-9-]{1,24}$/.test(entry.id) || seen.has(entry.id)) return null;
+    if (typeof entry.name !== "string" || entry.name.trim().length > MAX_PROFILE_NAME) return null;
+    const tiles = entry.tiles;
+    if (!Array.isArray(tiles) || tiles.length > 4) return null;
+    if (tiles.some((tile) => typeof tile !== "string" || tile.length === 0 || tile.length > MAX_TILE_LENGTH)) return null;
+    seen.add(entry.id);
+    list.push({ id: entry.id, name: entry.name.trim(), tiles: [...(tiles as string[])] });
+  }
+  if (!seen.has(MAIN_PROFILE) || !seen.has(value.active)) return null;
+  return { active: value.active, askAtStart: value.askAtStart, list };
+}
+
 function repair(raw: Record<string, unknown>, log: (message: string) => void): MainSettings {
   const out: MainSettings = structuredClone(DEFAULT_MAIN_SETTINGS);
   for (const key of BOOLEAN_KEYS) if (typeof raw[key] === "boolean") out[key] = raw[key] as boolean;
@@ -96,6 +135,7 @@ function repair(raw: Record<string, unknown>, log: (message: string) => void): M
   if (typeof appearance?.safe === "boolean" && Number.isInteger(appearance.failedStarts) && appearance.failedStarts! >= 0) {
     out.appearance = { safe: appearance.safe, failedStarts: Math.min(appearance.failedStarts!, 10) };
   }
+  out.profiles = validProfiles(raw.profiles) ?? out.profiles;
   const unknown = Object.keys(raw).filter((key) => !(key in DEFAULT_MAIN_SETTINGS));
   if (unknown.length > 0) log(`[settings] dropping unknown keys: ${unknown.join(", ")}`);
   return out;
@@ -193,6 +233,10 @@ export class MainSettingsStore {
           next.proxy.passwordEnc = this.settings.proxy.passwordEnc;
         }
       }
+    } else if (key === "profiles") {
+      const profiles = validProfiles(value);
+      if (!profiles) return { ok: false, error: "profiles is invalid" };
+      next.profiles = profiles;
     } else if (key === "appearance") {
       // the renderer only switches safe mode; the crash count is main's (setAppearance)
       const safe = (value as { safe?: unknown } | null)?.safe;

@@ -64,3 +64,39 @@ describe("zoom level", () => {
     expect((await store.set("zoomLevel", 2)).ok).toBe(false);
   });
 });
+
+describe("profiles setting", () => {
+  const main = { id: "main", name: "", tiles: [] };
+  const gym = { id: "gym", name: " Gym ", tiles: ["https://img.test/a.jpg"] };
+
+  it("starts with the one main profile and asking at start", async () => {
+    expect((await open().view()).profiles).toEqual({ active: "main", askAtStart: true, list: [main] });
+  });
+
+  it("keeps a valid registry across restarts and trims names", async () => {
+    const store = open();
+    expect(await store.set("profiles", { active: "gym", askAtStart: false, list: [main, gym] })).toEqual({ ok: true });
+    expect(open().value.profiles).toEqual({ active: "gym", askAtStart: false, list: [main, { ...gym, name: "Gym" }] });
+  });
+
+  it.each([
+    ["no main profile", { active: "gym", askAtStart: true, list: [gym] }],
+    ["an active id that is not listed", { active: "late", askAtStart: true, list: [main] }],
+    ["a duplicate id", { active: "main", askAtStart: true, list: [main, main] }],
+    ["an id that is not a plain name", { active: "main", askAtStart: true, list: [main, { ...gym, id: "../x" }] }],
+    ["more than four tiles", { active: "main", askAtStart: true, list: [{ ...main, tiles: ["a", "b", "c", "d", "e"] }] }],
+    ["a long name", { active: "main", askAtStart: true, list: [{ ...main, name: "x".repeat(33) }] }],
+    ["nine profiles", { active: "main", askAtStart: true, list: [main, ...Array.from({ length: 8 }, (_, i) => ({ ...gym, id: `p${i}` }))] }],
+    ["a non-boolean askAtStart", { active: "main", askAtStart: "yes", list: [main] }],
+  ])("refuses %s and keeps the stored registry", async (_label, value) => {
+    const store = open();
+    expect((await store.set("profiles", value)).ok).toBe(false);
+    expect(store.value.profiles.list).toEqual([main]);
+  });
+
+  it("repairs a damaged registry in the file to the default", async () => {
+    writeFileSync(path.join(dir, "main-settings.json"), JSON.stringify({ keepInTray: true, profiles: { active: "x", list: [] } }));
+    expect(open().value.profiles.list).toEqual([main]);
+    expect(open().value.keepInTray).toBe(true);
+  });
+});

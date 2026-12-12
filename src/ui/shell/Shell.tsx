@@ -52,6 +52,8 @@ import { useShellStore } from "./shellStore";
 import styles from "./Shell.module.css";
 import { TopBar } from "./TopBar";
 import { TourLayer } from "../tour/TourLayer";
+import { ProfilePicker } from "./profiles/ProfilePicker";
+import { useProfilesStore } from "../ports/profiles";
 
 export interface ShellProps {
   children: ReactNode;
@@ -78,6 +80,7 @@ export function Shell({ children, overlays }: ShellProps): JSX.Element {
   useLookSync();
   useAppIconSync();
   useToolDownloadToast();
+  useEffect(() => void useProfilesStore.getState().load(), []);
   // idempotent: builds the import runtime once, later calls only pass the current translator
   bootImports(t);
   const location = useLocation();
@@ -236,6 +239,7 @@ export function Shell({ children, overlays }: ShellProps): JSX.Element {
       {gated || karaokeShown || studioPhase ? null : <LookPreview />}
       {overlays}
       <ImportsHost />
+      <ProfilePicker />
       <ShareSheetHost />
       <TrimSheetHost />
       <NoteSheetHost />

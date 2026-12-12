@@ -1,0 +1,19 @@
+.mosaic {
+  display: grid;
+  flex: none;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--n-ink) 10%, transparent);
+}
+
+.mosaic img,
+.empty {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.empty {
+  background: color-mix(in srgb, var(--n-ink) 8%, transparent);
+}
