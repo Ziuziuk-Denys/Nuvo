@@ -52,7 +52,7 @@ export function SettingBlock({
 }: Omit<RowProps, "control" | "explained" | "icon"> & { headless?: boolean; children: ReactNode }): JSX.Element | null {
   if (useHidden(title, description, [titleKey, descKey])) return null;
   return (
-    <div className={styles.block} data-setting={titleKey}>
+    <div className={styles.block} data-setting={titleKey} data-headless={headless ? "" : undefined}>
       {headless ? (
         description ? (
           <span className={styles.blockDescription}>{description}</span>
