@@ -171,7 +171,10 @@ export class SignedInTv implements SignedInStep {
     const timer = setTimeout(() => limit.abort(), SIGNED_IN_START_MS);
     const early = AbortSignal.any([signal, limit.signal]);
     try {
-      return await raceAbort(this.start(videoId, options, early, () => clearTimeout(timer)), early);
+      return await raceAbort(
+        this.start(videoId, options, early, () => clearTimeout(timer)),
+        early,
+      );
     } catch (error) {
       if (limit.signal.aborted && !signal.aborted) throw new YtError("worker-timeout", { text: "account playback timed out" });
       throw error;
