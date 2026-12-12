@@ -98,11 +98,13 @@ export interface PlayableEntry {
   title: string;
   cover: string | null;
   own?: boolean;
+  localTracks?: Track[];
 }
 
 export const likedTracks = (): Promise<Track[]> => library().liked.allTracks();
 
 async function entryTracks(entry: PlayableEntry): Promise<Track[]> {
+  if (entry.localTracks) return entry.localTracks;
   if (entry.kind === "liked") return likedTracks();
   if (entry.kind === "local") return playableLocalTracks();
   if (entry.kind === "playlist" && entry.own) return (await libraryClient.playlist(entry.id)).tracks;

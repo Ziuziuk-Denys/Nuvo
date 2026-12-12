@@ -6,6 +6,8 @@ import { useScrollMargin } from "../../components/useScrollMargin";
 import { Flip } from "../../flip";
 import { useShellScroller } from "../../shell/scroller";
 import { LikedTile } from "../home/LikedTile";
+import { Icon } from "../../icons/Icon";
+import discStyles from "./DiscArt.module.css";
 import { LocalTile } from "./LocalTile";
 import { MediaRow } from "../MediaRow";
 import { entryKey, type LibraryEntry } from "./libraryModel";
@@ -32,7 +34,17 @@ export function entryMeta(entry: LibraryEntry, t: TFunction): string | undefined
 export function EntryArt({ entry, size }: { entry: LibraryEntry; size?: number }): JSX.Element {
   if (entry.kind === "liked") return <LikedTile size={size} />;
   if (entry.kind === "local") return <LocalTile size={size} />;
-  return <Cover src={entry.cover ?? ""} size={size ?? 200} radius={8} shape={entry.kind === "artist" ? "circle" : "square"} />;
+  const cover = <Cover src={entry.cover ?? ""} size={size ?? 200} radius={8} shape={entry.kind === "artist" ? "circle" : "square"} />;
+  if (!entry.localTracks) return cover;
+  const small = size !== undefined && size < 64;
+  return (
+    <span className={`${discStyles.disc} ${small ? discStyles.small : ""}`} style={size ? { width: size, height: size } : undefined}>
+      {cover}
+      <span className={discStyles.badge} aria-hidden="true">
+        <Icon name="album" size={14} />
+      </span>
+    </span>
+  );
 }
 
 export function LibraryList({ entries, selected, playing, onActivate, onMenu, t }: EntryViewProps): JSX.Element {
