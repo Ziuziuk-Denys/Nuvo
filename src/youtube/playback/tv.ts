@@ -43,6 +43,7 @@ export function isGooglevideoUrl(url: URL): boolean {
 const MAX_REDIRECTS = 3;
 
 const MAX_AUDIO_BYTES = 512 * 1024 * 1024;
+export const SIGNED_IN_START_MS = 4000;
 
 const STREAMER_CLIENT = {
   hl: "en_US",
@@ -166,6 +167,23 @@ export class SignedInTv implements SignedInStep {
   }
 
   async resolve(videoId: string, options: ResolveOptions, signal: AbortSignal): Promise<YtSource> {
+    const limit = new AbortController();
+    const timer = setTimeout(() => limit.abort(), SIGNED_IN_START_MS);
+    const early = AbortSignal.any([signal, limit.signal]);
+    try {
+      return await raceAbort(
+        this.start(videoId, options, early, () => clearTimeout(timer)),
+        early,
+      );
+    } catch (error) {
+      if (limit.signal.aborted && !signal.aborted) throw new YtError("worker-timeout", { text: "account playback timed out" });
+      throw error;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  private async start(videoId: string, options: ResolveOptions, signal: AbortSignal, firstAudio: () => void): Promise<YtSource> {
     const authorization = await this.deps.account.authorization(signal);
     if (!authorization) throw new YtError("sign-in-required");
     const identity = await raceAbort(this.deps.worker.tvIdentity(), signal);
@@ -242,6 +260,7 @@ export class SignedInTv implements SignedInStep {
       const reader = handle.audio.getReader();
       const first = await reader.read();
       if (signal.aborted) throw abortError();
+      firstAudio();
       if (first.done || !first.value || first.value.byteLength === 0) throw new YtError("no-formats", { text: "SABR sent no audio" });
       const mime = handle.format.mimeType.split(";")[0].trim() || "audio/webm";
       const base = {

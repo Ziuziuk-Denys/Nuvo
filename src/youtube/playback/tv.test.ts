@@ -1,7 +1,7 @@
 import { VideoPlaybackAbrRequest } from "googlevideo/protos";
 import { describe, expect, it, vi } from "vitest";
 import { StreamResolver } from "./resolver";
-import { SignedInTv, newCpn, sabrFetch, type SabrConfig, type SabrHandle } from "./tv";
+import { SIGNED_IN_START_MS, SignedInTv, newCpn, sabrFetch, type SabrConfig, type SabrHandle } from "./tv";
 import { json } from "../test/fakeFetch";
 import { harness, signal } from "../test/harness";
 import { format, fromClient, playerResponse } from "../test/formats";
@@ -125,6 +125,29 @@ describe("signed-in TV", () => {
     expect(body.context.client.clientVersion).toBe("7.20260101.00.00");
     expect(request.headers.authorization).toBe("Bearer AT");
     expect(sabr.configs[0].poToken).toBe("TVTOKEN");
+  });
+
+  it("an account that never answers times out and the chain moves to WEB_REMIX", async () => {
+    vi.useFakeTimers();
+    try {
+      const h = harness();
+      streamRoutes(h.fake);
+      const worker = new FakeWorker();
+      const tv = new SignedInTv({
+        yt: h.yt,
+        fetch: h.fake.fetch,
+        worker,
+        account: { status: () => true, authorization: () => new Promise<string | null>(() => undefined) },
+        playThroughAccount: () => true,
+      });
+      const resolver = new StreamResolver({ ...playbackDeps(h.fake, h.yt, worker), signedIn: tv });
+      h.fake.innertube("player", json(playerResponse({ formats: [format({ itag: 251 })] })), fromClient("WEB_REMIX"));
+      const resolved = resolver.resolve({ id: ID }, { progressive: true }, signal());
+      await vi.advanceTimersByTimeAsync(SIGNED_IN_START_MS + 1);
+      expect((await resolved).servedBy).toBe("WEB_REMIX");
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("an empty first read is no-formats and the chain moves to WEB_REMIX", async () => {
