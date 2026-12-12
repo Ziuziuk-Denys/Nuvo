@@ -41,6 +41,7 @@ import { useWindowDrop } from "../screens/recognize/recognizeDrop";
 import { useUndoToast } from "../recs/UndoNotice";
 import { ShareSheetHost } from "../sheets/ShareSheet";
 import { SourceSheetHost } from "../sheets/SourceSheet";
+import { NoteSheetHost } from "../sheets/NoteSheet";
 import { TrimSheetHost } from "../sheets/TrimSheet";
 import { Island } from "./island/Island";
 import { useHistoryKeys, useScrollMemory } from "./history";
@@ -237,6 +238,7 @@ export function Shell({ children, overlays }: ShellProps): JSX.Element {
       <ImportsHost />
       <ShareSheetHost />
       <TrimSheetHost />
+      <NoteSheetHost />
       <SourceSheetHost />
       <LyricsToolsHost />
       <TourLayer />

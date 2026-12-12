@@ -222,3 +222,23 @@ describe("lyrics on a fresh list", () => {
     expect(h.lyrics.filter((l) => l.kind === "follow")).toEqual([{ kind: "follow", id: y("a") }]);
   });
 });
+
+describe("starting another song", () => {
+  it("silences the old song at once, not only after the new one resolved", async () => {
+    const h = createHarness();
+    await playing(h, list("a", "b", "c"));
+    const before = h.deck.pauses;
+    h.engine.playList(list("x", "y"), { startAt: 0 });
+    expect(h.engine.getView().status).toBe("loading");
+    expect(h.deck.pauses).toBe(before + 1);
+  });
+
+  it("does not pause when the entry that plays is started again", async () => {
+    const h = createHarness();
+    await playing(h, list("a", "b"));
+    const before = h.deck.pauses;
+    const entryId = h.engine.getView().current!.entryId;
+    h.engine.playEntry(entryId);
+    expect(h.deck.pauses).toBe(before);
+  });
+});

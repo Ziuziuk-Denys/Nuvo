@@ -77,6 +77,7 @@ vi.mock("../../ports/recs", async (load) => ({
   useHomeMix: (id: string | null) => (id === null ? null : mocks.state.mix),
 }));
 vi.mock("../../ports/library", () => ({
+  useNotes: { getState: () => ({ byTrack: {} }) },
   playLibraryEntry: mocks.playEntry,
   useOfflineProgress: () => null,
   usePlaylist: () => ({

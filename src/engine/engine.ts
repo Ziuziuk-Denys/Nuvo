@@ -726,10 +726,14 @@ export class Engine {
       this.endPlay("change");
       this.tracker.begin(entry, this.context);
     }
+    const previousTrack = Q.current(this.queue)?.track.id;
+    // the old song must not play on while the new one is still being resolved
+    if (this.status === "playing" && this.load && this.deps.decks.holds(this.load.token) && this.load.entryId !== entry.entryId) {
+      void this.deps.decks.pause().catch(() => undefined);
+    }
     this.load?.controller.abort();
     this.token += 1;
     const token = this.token;
-    const previousTrack = Q.current(this.queue)?.track.id;
     this.queue = { entries: this.queue.entries, index };
     this.clearTimers();
     this.setStatus("loading");

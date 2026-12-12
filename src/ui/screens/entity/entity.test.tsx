@@ -90,6 +90,7 @@ vi.mock("../../ports/recs", async (importOriginal) => ({
   setPlaylistExcluded: mocks.exclude,
 }));
 vi.mock("../../ports/library", () => ({
+  useNotes: { getState: () => ({ byTrack: {} }) },
   usePlaylist: () => ({
     data: {
       id: "p1",
@@ -491,6 +492,7 @@ describe("trackMenuItems", () => {
       "ui.stats.track_stats",
       "-",
       "ui.trim.menu",
+      "ui.note.menu_add",
       "ui.source.menu",
     ]);
   });
