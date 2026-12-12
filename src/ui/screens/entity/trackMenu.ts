@@ -2,10 +2,12 @@ import { artistsOf, type ArtistTarget } from "../../app/hrefs";
 import type { MenuAction, MenuItem } from "../../components/Menu";
 import type { TFunction } from "../../ports/i18n";
 import type { Track } from "../../ports/player";
+import { useNotes } from "../../ports/library";
 import type { NotInterestedScope } from "../../ports/recs";
 import { playForTiming } from "../../ports/lyricsTools";
 import { openLyricsTool } from "../lyrics/lyricsTools";
 import { notInterestedItems } from "../../recs/notInterestedItems";
+import { useNoteSheet } from "../../sheets/NoteSheet";
 import { shareItemOf, useShareSheet } from "../../sheets/ShareSheet";
 import { useSourceSheet } from "../../sheets/SourceSheet";
 import { useTrimSheet } from "../../sheets/TrimSheet";
@@ -65,6 +67,11 @@ export function trackMenuItems(track: Track, context: { playlistId?: string }, a
   else if (lyrics[0]) tools.push({ ...lyrics[0], icon: "lyrics" });
   // the daemon trims only a song whose length it knows
   if (track.durationMs > 0) tools.push({ label: t("ui.trim.menu"), icon: "trim", onSelect: () => useTrimSheet.getState().open(track) });
+  tools.push({
+    label: useNotes.getState().byTrack[track.id] ? t("ui.note.menu_edit") : t("ui.note.menu_add"),
+    icon: "edit",
+    onSelect: () => useNoteSheet.getState().open(track),
+  });
   if (!track.id.startsWith("local:")) tools.push({ label: t("ui.source.menu"), icon: "link", onSelect: () => useSourceSheet.getState().open(track) });
   sections.push(tools);
 

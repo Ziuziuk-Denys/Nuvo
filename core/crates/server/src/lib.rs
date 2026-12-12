@@ -41,6 +41,7 @@ pub fn router(state: AppState) -> Router {
         .merge(routes::recs::routes())
         .merge(routes::recognize::routes())
         .merge(routes::trims::routes())
+        .merge(routes::notes::routes())
         .merge(routes::lastfm::routes())
         .merge(routes::youtube::routes())
         .merge(routes::soundcloud::routes())

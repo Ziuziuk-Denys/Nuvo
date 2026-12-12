@@ -1593,6 +1593,16 @@
       "empty": "Nothing played yet",
       "empty_filter": "No plays like that yet"
     },
+    "note": {
+      "menu_add": "Add a note",
+      "menu_edit": "Edit note",
+      "title": "Note",
+      "lead": "Only you see it. It stays on this device.",
+      "placeholder": "Where you heard it, why it matters, anything",
+      "save": "Save",
+      "remove": "Delete note",
+      "failed": "Couldn't save the note"
+    },
     "trim": {
       "menu": "Trim start and end",
       "title": "Trim start and end",
