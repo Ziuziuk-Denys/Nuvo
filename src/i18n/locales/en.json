@@ -2721,7 +2721,8 @@
       "next": "Next",
       "done": "Done",
       "count": "{step} of {total}",
-      "press": "Press the highlighted button"
+      "press": "Press the highlighted button",
+      "skip": "Skip"
     },
     "choice": {
       "title": "How should songs look?",
