@@ -21,7 +21,7 @@ export function frameSize(aspect: Aspect, quality: Quality): { width: number; he
 }
 
 export function bitrateFor(width: number, height: number, fps: number): number {
-  return Math.round(Math.min(50_000_000, Math.max(6_000_000, width * height * fps * 0.11)));
+  return Math.round(Math.min(50_000_000, Math.max(6_000_000, width * height * fps * 0.16)));
 }
 
 // macroblocks per frame and per second for each H.264 level, smallest first
