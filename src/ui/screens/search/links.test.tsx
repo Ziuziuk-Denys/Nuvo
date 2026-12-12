@@ -273,9 +273,9 @@ describe("the shared playlist preview", () => {
     expect(document.body.textContent).toContain("Shared playlist");
     expect(document.body.textContent).toContain("Unavailable song");
     expect(document.body.textContent).toContain("Archangel");
-    pressNamed("Add to playlist");
-    pressNamed("Road");
-    expect(buttonNamed("Road").getAttribute("aria-pressed")).toBe("true");
+    pressNamed("A playlist");
+    const picker = document.querySelector<HTMLSelectElement>("select")!;
+    expect(picker.value).toBe("p1");
     await act(async () => buttonNamed("Import").click());
     await settle();
     expect(buttonNamed("Import").disabled).toBe(true);
@@ -288,6 +288,26 @@ describe("the shared playlist preview", () => {
     await settle();
     expect(buttonNamed("Import").disabled).toBe(false);
     expect(document.body.textContent).toContain("Couldn't start the import. Try again.");
+  });
+
+  it("a new playlist takes the name typed in the field", async () => {
+    const importPorts: ImportPorts = {
+      youtubeTrack: vi.fn(async () => null),
+      soundcloudTrack: vi.fn(async () => null),
+      startImport: vi.fn(async () => ({ items: [] })),
+    };
+    const share = { title: "", tracks: [{ source: "text" as const, artist: "Burial", title: "Archangel" }] };
+    act(() => root.render(<SharePreview share={share} ports={importPorts} playlists={[]} onClose={() => undefined} onImported={vi.fn()} />));
+    await settle();
+    const field = document.querySelector<HTMLInputElement>('input[type="text"]')!;
+    expect(field.value).toBe("Shared playlist");
+    await act(async () => {
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(field, "Night drive");
+      field.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    await act(async () => buttonNamed("Import").click());
+    await settle();
+    expect(importPorts.startImport).toHaveBeenCalledWith(expect.objectContaining({ label: "Night drive", target: { kind: "new" } }), expect.anything());
   });
 });
 

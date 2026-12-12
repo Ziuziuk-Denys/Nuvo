@@ -1,8 +1,6 @@
-import { useEffect, useState, type JSX } from "react";
-import { Chip } from "../../components/Chip";
-import { Menu } from "../../components/Menu";
-import { Row } from "../../components/Row";
-import { Sheet } from "../../components/Sheet";
+import { useEffect, useId, useMemo, useState, type JSX } from "react";
+import { Button } from "../../components/Button";
+import { TextField } from "../../components/TextField";
 import { useTranslation } from "../../ports/i18n";
 import {
   PREVIEW_ROWS,
@@ -16,24 +14,32 @@ import {
   type ImportTarget,
   type Share,
 } from "../../ports/links";
+import { GlassSheet } from "../../sheets/GlassSheet";
+import glass from "../../sheets/GlassSheet.module.css";
+import { ImportPreview, type SongSearch } from "../imports/ImportPreview";
+import { PlaylistSelect, TargetSegments, type TargetKind } from "../imports/TargetChoice";
 import styles from "./SharePreview.module.css";
 
 export interface SharePreviewProps {
   share: Share;
   ports: ImportPorts;
   playlists: { id: string; title: string }[];
+  searchSongs?: SongSearch;
   onClose(): void;
   onImported(summary: ImportSummary, unreadable: number): void;
 }
 
-export function SharePreview({ share, ports, playlists, onClose, onImported }: SharePreviewProps): JSX.Element {
+export function SharePreview({ share, ports, playlists, searchSongs, onClose, onImported }: SharePreviewProps): JSX.Element {
   const { t } = useTranslation();
   const [looked, setLooked] = useState<Map<number, CatalogTrack>>(new Map());
-  const [target, setTarget] = useState<ImportTarget>({ kind: "new" });
-  const [pickerAnchor, setPickerAnchor] = useState<HTMLElement | null>(null);
-  const [pickerOpen, setPickerOpen] = useState(false);
+  const untitled = t("ui.links.preview.untitled");
+  const title = displayText(share.title) || untitled;
+  const [chosen, setChosen] = useState<TargetKind>("new");
+  const [name, setName] = useState(title);
+  const [pickedPlaylist, setPickedPlaylist] = useState("");
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
+  const headingId = useId();
 
   useEffect(() => {
     const controller = new AbortController();
@@ -42,14 +48,25 @@ export function SharePreview({ share, ports, playlists, onClose, onImported }: S
     return () => controller.abort();
   }, [share, ports]);
 
-  const untitled = t("ui.links.preview.untitled");
-  const title = displayText(share.title) || untitled;
-  const chosenPlaylist = target.kind === "playlist" ? playlists.find((playlist) => playlist.id === target.id) : undefined;
+  const rows = useMemo(
+    () =>
+      previewRows(share, looked).map((row) => ({
+        title: row.missing ? t("ui.links.preview.missing") : displayText(row.title),
+        artists: row.artist ? [displayText(row.artist)] : [],
+        durationMs: row.durationMs,
+        ...(looked.get(row.index) ? { track: looked.get(row.index) } : {}),
+      })),
+    [share, looked, t],
+  );
+
+  const kinds: readonly TargetKind[] = playlists.length ? ["new", "liked", "playlist"] : ["new", "liked"];
+  const playlistId = playlists.some((playlist) => playlist.id === pickedPlaylist) ? pickedPlaylist : (playlists[0]?.id ?? "");
+  const target: ImportTarget = chosen === "liked" ? { kind: "liked" } : chosen === "playlist" ? { kind: "playlist", id: playlistId } : { kind: "new" };
 
   const start = () => {
     setBusy(true);
     setFailed(false);
-    importShare(share, target, untitled, ports, new AbortController().signal)
+    importShare({ ...share, title: chosen === "new" ? name.trim() || title : share.title }, target, untitled, ports, new AbortController().signal)
       .then(({ summary, unreadable }) => {
         if (summary) onImported(summary, unreadable);
         else setFailed(true);
@@ -59,64 +76,27 @@ export function SharePreview({ share, ports, playlists, onClose, onImported }: S
   };
 
   return (
-    <Sheet
-      open
-      onClose={onClose}
-      title={title}
-      actions={[
-        { label: t("common.cancel"), onClick: onClose },
-        { label: t("ui.links.preview.import"), onClick: start, primary: true, disabled: busy },
-      ]}
-    >
-      <div className={styles.body}>
-        <p className={styles.caption}>{t("ui.links.preview.count", { count: share.tracks.length })}</p>
-        <div className={`${styles.rows} n-scroll`}>
-          {previewRows(share, looked).map((row) => (
-            <Row
-              key={row.index}
-              variant="compact"
-              leading={row.index + 1}
-              title={row.missing ? t("ui.links.preview.missing") : displayText(row.title)}
-              subtitle={displayText(row.artist)}
-              data-missing={row.missing ? "" : undefined}
-            />
-          ))}
-        </div>
-        <div className={styles.targets} role="group" aria-label={t("ui.links.preview.target")}>
-          <Chip active={target.kind === "new"} onClick={() => setTarget({ kind: "new" })}>
-            {t("ui.links.preview.target_new")}
-          </Chip>
-          <Chip active={target.kind === "liked"} onClick={() => setTarget({ kind: "liked" })}>
-            {t("ui.links.preview.target_liked")}
-          </Chip>
-          {playlists.length > 0 ? (
-            <Chip
-              active={target.kind === "playlist"}
-              aria-haspopup="menu"
-              onClick={(event) => {
-                setPickerAnchor(event.currentTarget);
-                setPickerOpen(true);
-              }}
-            >
-              {chosenPlaylist ? displayText(chosenPlaylist.title) : t("common.add_to_playlist")}
-            </Chip>
-          ) : null}
-        </div>
-        {failed ? (
-          <p className={styles.line} role="alert">
-            {t("ui.links.preview.failed")}
-          </p>
-        ) : null}
+    <GlassSheet open onClose={onClose} labelledBy={headingId} width={440}>
+      <ImportPreview rows={rows} total={share.tracks.length} sourceText={t("ui.links.service.nuvo")} label={title} headingId={headingId} search={searchSongs} />
+      <TargetSegments kinds={kinds} chosen={chosen} onChoose={setChosen} />
+      {chosen === "new" ? (
+        <TextField label={t("ui.links.preview.name_label")} value={name} onChange={setName} maxLength={80} size="m" onSubmit={start} />
+      ) : null}
+      {chosen === "playlist" ? <PlaylistSelect playlists={playlists} value={playlistId} onChange={setPickedPlaylist} /> : null}
+      <p className={glass.caption}>{t("ui.links.preview.background")}</p>
+      {failed ? (
+        <p className={styles.line} role="alert">
+          {t("ui.links.preview.failed")}
+        </p>
+      ) : null}
+      <div className={glass.footer}>
+        <Button variant="secondary" onClick={onClose}>
+          {t("common.cancel")}
+        </Button>
+        <Button variant="primary" disabled={busy || (chosen === "playlist" && !playlistId)} onClick={start}>
+          {t("ui.links.preview.import")}
+        </Button>
       </div>
-      <Menu
-        open={pickerOpen}
-        anchor={pickerAnchor}
-        onClose={() => setPickerOpen(false)}
-        items={playlists.map((playlist) => ({
-          label: displayText(playlist.title),
-          onSelect: () => setTarget({ kind: "playlist", id: playlist.id }),
-        }))}
-      />
-    </Sheet>
+    </GlassSheet>
   );
 }

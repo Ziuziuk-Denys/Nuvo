@@ -18,7 +18,7 @@ const STACK = 3;
 type Rows = Listing["rows"];
 export type SongSearch = (query: string) => Promise<CatalogTrack[]>;
 
-const MARK: Partial<Record<Listing["source"], ImportSource>> = {
+export const MARK: Partial<Record<Listing["source"], ImportSource>> = {
   "youtube-music": "youtube",
   "apple-music": "apple",
   soundcloud: "soundcloud",
@@ -78,13 +78,19 @@ function CoverStack({ covers }: { covers: string[] | null }): JSX.Element | null
 }
 
 export function ImportPreview({
-  listing,
+  rows,
+  total = rows.length,
+  sourceText,
+  mark,
   label,
   notice,
   headingId,
   search,
 }: {
-  listing: Listing;
+  rows: Rows;
+  total?: number;
+  sourceText: string;
+  mark?: ImportSource;
   label: string;
   notice?: string;
   headingId: string;
@@ -94,10 +100,9 @@ export function ImportPreview({
   const [open, setOpen] = useState(false);
   const listRef = useRef<HTMLOListElement>(null);
   useScrollActivity(listRef);
-  const { rows } = listing;
   const covers = useCovers(rows, search);
   const shown = open ? rows.slice(0, LONG_ROWS) : rows.slice(0, SHORT_ROWS);
-  const hidden = rows.length - shown.length;
+  const hidden = total - shown.length;
 
   return (
     <>
@@ -108,9 +113,9 @@ export function ImportPreview({
             {label}
           </h2>
           <p className={styles.meta}>
-            {MARK[listing.source] ? <ServiceMark source={MARK[listing.source]!} size={14} /> : null}
+            {mark ? <ServiceMark source={mark} size={14} /> : null}
             <span>
-              {t(`ui.imports.source.${listing.source}`)} · {t("ui.imports.songs", { count: rows.length })}
+              {sourceText} · {t("ui.imports.songs", { count: total })}
             </span>
           </p>
         </div>
@@ -136,7 +141,7 @@ export function ImportPreview({
         </ol>
         {rows.length > SHORT_ROWS ? (
           <button type="button" className={`${glass.quiet} ${styles.toggle}`} aria-expanded={open} onClick={() => setOpen(!open)}>
-            {open ? t("ui.imports.show_less") : t("ui.imports.show_all", { count: rows.length })}
+            {open ? t("ui.imports.show_less") : t("ui.imports.show_all", { count: total })}
             <Icon name={open ? "chevron-up" : "chevron-down"} size={16} />
           </button>
         ) : null}

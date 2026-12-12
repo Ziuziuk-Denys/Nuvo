@@ -590,17 +590,14 @@
         "failed": "Nuvo couldn't open this link. Try again."
       },
       "preview": {
-        "count_one": "{count} song",
-        "count_other": "{count} songs",
         "failed": "Couldn't start the import. Try again.",
         "import": "Import",
         "missing": "Unavailable song",
-        "target": "Where to put the songs",
-        "target_liked": "Liked songs",
-        "target_new": "New playlist",
         "unreadable_one": "{count} entry in the link couldn't be read",
         "unreadable_other": "{count} entries in the link couldn't be read",
-        "untitled": "Shared playlist"
+        "untitled": "Shared playlist",
+        "name_label": "Playlist name",
+        "background": "Songs are added in the background, you can keep listening."
       },
       "share": {
         "copied": "Link copied",
