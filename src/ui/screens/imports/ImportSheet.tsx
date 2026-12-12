@@ -1,5 +1,5 @@
 import { playlistHref } from "../../app/hrefs";
-import { useEffect, useEffectEvent, useId, useRef, useState, type CSSProperties, type JSX } from "react";
+import { useEffect, useEffectEvent, useId, useRef, useState, type JSX } from "react";
 import { Button } from "../../components/Button";
 import type { SheetAction } from "../../components/Sheet";
 import { Tabs } from "../../components/Tabs";
@@ -9,16 +9,9 @@ import { useTranslation } from "../../ports/i18n";
 import { ImportError, errorMessage, noticeMessage, type ImportActions, type ImportSummary, type ImportTarget, type Listing } from "../../ports/imports";
 import { GlassSheet } from "../../sheets/GlassSheet";
 import glass from "../../sheets/GlassSheet.module.css";
-import { ImportPreview, type SongSearch } from "./ImportPreview";
+import { ImportPreview, MARK, type SongSearch } from "./ImportPreview";
 import styles from "./ImportSheet.module.css";
-
-type TargetChoice = "new" | "liked" | "playlist";
-
-const TARGET_LABEL = {
-  new: "ui.imports.target_new",
-  liked: "ui.imports.target_liked",
-  playlist: "ui.imports.target_playlist",
-} as const;
+import { PlaylistSelect, TargetSegments, type TargetKind } from "./TargetChoice";
 
 export type ImportMode = "link" | "likes" | "file";
 
@@ -69,7 +62,7 @@ export function ImportSheet({
   const text = texts[textMode];
   const setText = (value: string) => setTexts((current) => ({ ...current, [textMode]: value }));
   const [phase, setPhase] = useState<Phase>(initialLink ? { kind: "listing", count: 0 } : { kind: "idle" });
-  const [chosen, setChosen] = useState<TargetChoice>("new");
+  const [chosen, setChosen] = useState<TargetKind>("new");
   const [pickedPlaylist, setPickedPlaylist] = useState("");
   const playlistId = playlists.some((playlist) => playlist.id === pickedPlaylist) ? pickedPlaylist : (playlists[0]?.id ?? "");
   const reading = useRef<AbortController | null>(null);
@@ -176,49 +169,24 @@ export function ImportSheet({
         { label: t("ui.imports.cancel"), onClick: reset },
         { label: t("ui.imports.import"), onClick: () => post(listing), primary: true },
       ];
-      const kinds: readonly TargetChoice[] = playlists.length ? ["new", "liked", "playlist"] : ["new", "liked"];
-      const group = (
-        <div
-          className={`${styles.segments} ${glass.start}`}
-          role="group"
-          aria-label={t("ui.imports.target")}
-          style={{ "--segments": kinds.length, "--index": kinds.indexOf(chosen) } as CSSProperties}
-        >
-          <span className={styles.thumb} aria-hidden="true" />
-          {kinds.map((kind) => (
-            <button key={kind} type="button" aria-pressed={chosen === kind} className={styles.segment} onClick={() => setChosen(kind)}>
-              {t(TARGET_LABEL[kind])}
-            </button>
-          ))}
-        </div>
-      );
+      const kinds: readonly TargetKind[] = playlists.length ? ["new", "liked", "playlist"] : ["new", "liked"];
+      const group = <TargetSegments kinds={kinds} chosen={chosen} onChoose={setChosen} />;
       // two choices fit beside the buttons; three get a row of their own
       const roomy = kinds.length > 2;
       footerStart = target || roomy ? null : group;
       body = (
         <>
           <ImportPreview
-            listing={listing}
+            rows={listing.rows}
+            sourceText={t(`ui.imports.source.${listing.source}`)}
+            mark={MARK[listing.source]}
             label={labelOf(listing)}
             headingId={headingId}
             search={searchSongs}
             notice={listing.notice ? message(noticeMessage(listing.notice, listing.source)) : undefined}
           />
           {roomy && !target ? <div className={styles.targetRow}>{group}</div> : null}
-          {chosen === "playlist" && !target ? (
-            <select
-              className={styles.picker}
-              aria-label={t("ui.imports.target_pick")}
-              value={playlistId}
-              onChange={(event) => setPickedPlaylist(event.target.value)}
-            >
-              {playlists.map((playlist) => (
-                <option key={playlist.id} value={playlist.id}>
-                  {playlist.title}
-                </option>
-              ))}
-            </select>
-          ) : null}
+          {chosen === "playlist" && !target ? <PlaylistSelect playlists={playlists} value={playlistId} onChange={setPickedPlaylist} /> : null}
           <p className={glass.caption}>{t("ui.imports.honesty")}</p>
         </>
       );

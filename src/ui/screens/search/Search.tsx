@@ -1,5 +1,5 @@
 import { playlistHref } from "../../app/hrefs";
-import { useEffect, useMemo, useRef, useState, type JSX, type KeyboardEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type JSX, type KeyboardEvent } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { Enter } from "../../components/Enter";
 import { Lens } from "../../components/Lens";
@@ -11,6 +11,7 @@ import { Icon } from "../../icons/Icon";
 import type { IconName } from "../../icons";
 import { useTranslation } from "../../ports/i18n";
 import { playLibraryEntry, useLikeTrack, useLikedTracks, usePlaylistsList } from "../../ports/library";
+import { getImports } from "../../ports/importsRuntime";
 import { createLinkPorts, routeLink, youtubeCatalog, type Share } from "../../ports/links";
 import { openExternal } from "../../ports/system";
 import { toPlayerTrack, useLocalTracks } from "../../ports/localFiles";
@@ -119,6 +120,7 @@ export function Search(): JSX.Element {
   const soundCloudOnline = useOnline() && !offlineMode;
   const addHistory = useSearchHistoryStore((state) => state.addItem);
   const like = useLikeTrack();
+  const searchSongs = useCallback(async (text: string) => getImports().searchSongs(text), []);
   const linkPorts = useMemo(() => createLinkPorts(youtubeCatalog), []);
   const [linkText, setLinkText] = useState<string | null>(() => linkIn(query));
   const [linkSlow, setLinkSlow] = useState(false);
@@ -476,6 +478,7 @@ export function Search(): JSX.Element {
           share={share}
           ports={linkPorts}
           playlists={library.data.playlists}
+          searchSongs={searchSongs}
           onClose={closeShare}
           onImported={(summary, unreadable) => {
             // the field keeps the link while the page changes: clearing it here would rewrite the URL back to search

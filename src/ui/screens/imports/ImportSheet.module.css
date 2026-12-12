@@ -5,86 +5,10 @@
   text-wrap: pretty;
 }
 
-/* equal parts, so the thumb slides by its own width */
-.segments {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(var(--segments, 2), 1fr);
-  padding: 3px;
-  border-radius: var(--n-r-pill);
-  background: var(--n-pop-hover);
-}
-
-.thumb {
-  position: absolute;
-  top: 3px;
-  bottom: 3px;
-  left: 3px;
-  width: calc((100% - 6px) / var(--segments, 2));
-  border-radius: var(--n-r-pill);
-  background: var(--n-lens);
-  box-shadow: var(--n-lens-shadow);
-  transition: transform 220ms var(--n-ease-out);
-}
-
-.segments .thumb {
-  transform: translateX(calc(var(--index, 0) * 100%));
-}
-
 .targetRow {
   margin-top: 12px;
 }
 
-.picker {
-  width: 100%;
-  height: 36px;
-  margin-top: 12px;
-  padding: 0 12px;
-  border: 0;
-  border-radius: var(--n-r-pill);
-  background: var(--n-pop-hover);
-  color: var(--n-ink);
-  font: var(--n-type-body);
-  outline: none;
-}
-
-.picker:focus-visible {
-  background: var(--n-focus-fill);
-}
-
-.segment {
-  position: relative;
-  height: 28px;
-  padding: 0 12px;
-  border: 0;
-  border-radius: var(--n-r-pill);
-  background: transparent;
-  color: var(--n-ink-2);
-  font: var(--n-type-label);
-  white-space: nowrap;
-  cursor: pointer;
-  outline: none;
-  transition:
-    color 150ms var(--n-ease-out),
-    background-color 150ms var(--n-ease-out);
-}
-
-.segment:hover,
-.segment[aria-pressed="true"] {
-  color: var(--n-ink);
-}
-
-.segment:focus-visible {
-  background: var(--n-focus-fill);
-}
-
 .file {
   display: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .thumb,
-  .segment {
-    transition: none;
-  }
 }

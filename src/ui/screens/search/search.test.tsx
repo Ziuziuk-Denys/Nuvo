@@ -502,7 +502,7 @@ describe("shared playlist links", () => {
     act(() => void seen.navigate!(`/search?link=1&q=${encodeURIComponent(link)}`));
     await until(dialog);
     expect(field().value).toBe(link);
-    act(() => inDialog("ui.links.preview.target_liked").click());
+    act(() => inDialog("ui.imports.target_liked").click());
     await act(async () => inDialog("ui.links.preview.import").click());
     await until(() => seen.location === "/library/playlist?id=likes");
   });

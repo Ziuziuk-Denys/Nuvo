@@ -273,9 +273,9 @@ describe("the shared playlist preview", () => {
     expect(document.body.textContent).toContain("Shared playlist");
     expect(document.body.textContent).toContain("Unavailable song");
     expect(document.body.textContent).toContain("Archangel");
-    pressNamed("A playlist you have");
-    pressNamed("Road");
-    expect(buttonNamed("Road").getAttribute("aria-checked")).toBe("true");
+    pressNamed("A playlist");
+    const picker = document.querySelector<HTMLSelectElement>("select")!;
+    expect(picker.value).toBe("p1");
     await act(async () => buttonNamed("Import").click());
     await settle();
     expect(buttonNamed("Import").disabled).toBe(true);
