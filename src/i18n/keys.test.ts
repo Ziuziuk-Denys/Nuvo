@@ -234,6 +234,7 @@ const DYNAMIC: Record<string, string[]> = {
     "home",
     "library",
     "add_files",
+    "add_folder",
     "search",
     "settings",
     "play_pause",

@@ -14,6 +14,7 @@ const mocks = vi.hoisted(() => ({
   openSettingsSection: vi.fn(),
   openImport: vi.fn(),
   addMusic: vi.fn(),
+  addFolder: vi.fn(),
   warmHome: vi.fn(),
   changed: new EventTarget(),
 }));
@@ -27,7 +28,7 @@ vi.mock("../../ports/recs", async () => {
   };
 });
 vi.mock("../../ports/importSources", () => ({ openImportSheet: mocks.openImport }));
-vi.mock("../local/addMusic", () => ({ useAddMusic: () => mocks.addMusic }));
+vi.mock("../local/addMusic", () => ({ useAddMusic: () => mocks.addMusic, useAddMusicFolder: () => mocks.addFolder }));
 vi.mock("../../ports/navigation", () => ({
   useModalStore: { getState: () => ({ openSearch: mocks.openSearch, openSettingsSection: mocks.openSettingsSection }) },
 }));
@@ -65,12 +66,14 @@ describe("ColdStart", () => {
     const bring = host.querySelector("[data-bring]")!;
     expect(bring.getAttribute("data-tour")).toBe("home-start");
     expect(bring.textContent).toBe(
-      "ui.home.bring.titleui.home.bring.fromui.tour.start.sources.spotifyui.tour.start.sources.appleui.tour.start.sources.youtubeui.home.bring.orui.home.bring.filesui.home.bring.drop",
+      "ui.home.bring.titleui.home.bring.fromui.tour.start.sources.spotifyui.tour.start.sources.appleui.tour.start.sources.youtubeui.home.bring.orui.home.bring.filesui.home.bring.folderui.home.bring.drop",
     );
     act(() => button("ui.tour.start.sources.apple")!.click());
     expect(mocks.openImport).toHaveBeenCalledWith("apple");
     act(() => button("ui.home.bring.files")!.click());
     expect(mocks.addMusic).toHaveBeenCalledOnce();
+    act(() => button("ui.home.bring.folder")!.click());
+    expect(mocks.addFolder).toHaveBeenCalledOnce();
   });
 
   it("shows Home being built after picks from the tour", async () => {

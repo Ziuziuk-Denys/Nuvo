@@ -7,7 +7,7 @@ import { openImportSheet } from "../../ports/importSources";
 import { useModalStore } from "../../ports/navigation";
 import { useWarmup, warmHome } from "../../ports/recs";
 import { ServiceMark } from "../../tour/ServiceMark";
-import { useAddMusic } from "../local/addMusic";
+import { useAddMusic, useAddMusicFolder } from "../local/addMusic";
 import styles from "./ColdStart.module.css";
 
 const OUTLINE_CARDS = 4;
@@ -30,6 +30,7 @@ function Building(): JSX.Element {
 function BringMusic(): JSX.Element {
   const { t } = useTranslation();
   const addMusic = useAddMusic();
+  const addFolder = useAddMusicFolder();
   const first = useFirstVisit("home-bring");
   const rise = (className: string, index: number) =>
     first ? { className: `${className} n-enter`, style: { "--n-i": index } as CSSProperties } : { className };
@@ -55,6 +56,10 @@ function BringMusic(): JSX.Element {
           <button type="button" className={`${styles.chip} ${styles.files}`} onClick={() => void addMusic()}>
             <Icon name="folder-add" size={16} />
             {t("ui.home.bring.files")}
+          </button>
+          <button type="button" className={`${styles.chip} ${styles.files}`} onClick={() => void addFolder()}>
+            <Icon name="folder" size={16} />
+            {t("ui.home.bring.folder")}
           </button>
         </p>
       </div>

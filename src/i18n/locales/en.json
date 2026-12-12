@@ -204,6 +204,7 @@
         "from": "Bring your playlists from",
         "or": "or",
         "files": "add files from this computer",
+        "folder": "add a whole music folder",
         "drop": "You can also drop songs and folders anywhere in the window"
       },
       "genre": {
@@ -653,6 +654,7 @@
       "home": "Home",
       "library": "Library",
       "add_files": "Add music files",
+      "add_folder": "Add a music folder",
       "search": "Search",
       "settings": "Settings",
       "open": "Open",

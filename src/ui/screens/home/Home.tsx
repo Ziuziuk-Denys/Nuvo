@@ -10,7 +10,7 @@ import { useOfflineMode, useStreamingReachable } from "../../ports/network";
 import { playMix, recs, recsChanged, type HomeMix, type Track } from "../../ports/recs";
 import { navigateWithTransition } from "../../shell/navigate";
 import { useImportsUi } from "../imports/importsUi";
-import { useAddMusic } from "../local/addMusic";
+import { useAddMusic, useAddMusicFolder } from "../local/addMusic";
 import { DiscoverArc } from "./discover/DiscoverArc";
 import { ringTracks } from "./discover/ring";
 import { arrangeMixes, likeArtists, mixText, starterGenres } from "./homeModel";
@@ -65,6 +65,7 @@ export function Home(): JSX.Element | null {
   const offline = offlineMode || !reachable;
   const kept = useOfflineHome(offline ? all : null);
   const addMusic = useAddMusic();
+  const addFolder = useAddMusicFolder();
   const { data: likedCount } = useLikedTrackCount();
   const playlists = usePlaylistsList();
   const libraryEmpty = likedCount === 0 && !playlists.isLoading && playlists.data.playlists.length === 0;
@@ -114,7 +115,10 @@ export function Home(): JSX.Element | null {
         <EmptyState
           title={t("ui.home.offline.title")}
           message={t("ui.home.offline.message")}
-          actions={[{ label: t("ui.local.add_files"), primary: true, onClick: () => void addMusic() }]}
+          actions={[
+            { label: t("ui.local.add_folder"), primary: true, onClick: () => void addFolder() },
+            { label: t("ui.local.add_files"), onClick: () => void addMusic() },
+          ]}
         />
       ),
     });
