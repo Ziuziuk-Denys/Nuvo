@@ -316,6 +316,16 @@ fn delete_removes_a_local_date_range_and_what_only_it_left_behind() {
 }
 
 #[test]
+fn delete_keeps_a_track_that_has_a_note() {
+    let (_dir, conn) = open();
+    play(&conn, "noted", "s1", JULY, 60_000, "next", json!({}));
+    conn.execute("INSERT INTO track_notes (track_id, body, updated_at) VALUES ('noted', 'keep me', 1)", []).unwrap();
+    assert_eq!(listening::delete(&conn, None).unwrap(), 1);
+    assert_eq!(count(&conn, "SELECT count(*) FROM track_notes"), 1);
+    assert_eq!(count(&conn, "SELECT count(*) FROM tracks WHERE id = 'noted'"), 1);
+}
+
+#[test]
 fn delete_everything_also_forgets_the_learned_weights() {
     let (_dir, conn) = open();
     play(&conn, "a", "s1", JULY, 60_000, "next", json!({}));

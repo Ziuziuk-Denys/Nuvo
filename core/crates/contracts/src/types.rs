@@ -671,6 +671,22 @@ pub struct SetTrim {
     pub track: Option<Value>,
 }
 
+#[derive(Serialize, Debug, Clone, PartialEq)]
+#[serde(rename_all = "camelCase")]
+pub struct TrackNote {
+    pub track_id: String,
+    pub body: String,
+}
+
+// `track` is the snapshot, for tracks the library has not seen yet
+#[derive(Deserialize, Debug)]
+#[serde(rename_all = "camelCase")]
+pub struct SetNote {
+    pub body: String,
+    #[serde(default)]
+    pub track: Option<Value>,
+}
+
 #[derive(Serialize, Debug, PartialEq)]
 #[serde(rename_all = "camelCase")]
 pub struct LastfmStatus {

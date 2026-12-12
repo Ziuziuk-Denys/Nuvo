@@ -34,6 +34,7 @@ export {
   type LibraryViewMode,
 } from "@/data/library/hooks";
 export { useLikesCover } from "@/data/library/likesCover";
+export { clearNote, MAX_NOTE_CHARS, saveNote, useNotes, type TrackNote } from "@/data/library/notes";
 export { clearTrim, MIN_TRIM_MS, saveTrim, useTrims, type TrackTrim } from "@/data/library/trims";
 export { deleteKeepingSnapshot, restoreDeleted, useRecentlyDeleted, type DeletedPlaylist } from "@/data/library/trash";
 export { useListReorder } from "@/ui/components/useListReorder";

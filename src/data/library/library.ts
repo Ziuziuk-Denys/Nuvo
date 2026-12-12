@@ -5,6 +5,7 @@ import { createLiked } from "./liked";
 import { createCollections } from "./collections";
 import { createShelf } from "./shelf";
 import { loadPins } from "./pins";
+import { loadNotes } from "./notes";
 import { loadTrims } from "./trims";
 import { dropLegacyLibraryKeys, notifyLibraryChanged, onLibraryChange } from "./changes";
 
@@ -47,7 +48,7 @@ export function startLibrary(): void {
   const { liked, collections, shelf } = library();
   let pinsFailed = false;
   const pins = () =>
-    Promise.all([loadPins(), loadTrims()]).then(
+    Promise.all([loadPins(), loadTrims(), loadNotes()]).then(
       () => void (pinsFailed = false),
       (error: unknown) => {
         pinsFailed = true;

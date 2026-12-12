@@ -390,4 +390,10 @@ INSERT INTO lyrics_made (track_id, source, source_hash, model, content, created_
   SELECT track_id, 'synced', source_hash, model, content, created_at FROM lyrics_words;
 DROP TABLE lyrics_words;
 ALTER TABLE lyrics_made RENAME TO lyrics_words;
+"#, r#"
+CREATE TABLE IF NOT EXISTS track_notes (
+  track_id TEXT PRIMARY KEY REFERENCES tracks(id),
+  body TEXT NOT NULL,
+  updated_at INTEGER NOT NULL
+);
 "#];
