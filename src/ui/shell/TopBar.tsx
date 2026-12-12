@@ -5,6 +5,7 @@ import { useContextMenu } from "../components/Menu";
 import { Tooltip } from "../components/Tooltip";
 import { reducedEffectsNow } from "../effects";
 import { Icon } from "../icons/Icon";
+import { ProfileButton } from "./profiles/ProfileButton";
 import { DURATION_MS, EASE } from "../motion";
 import { useTranslation } from "../ports/i18n";
 import { useModalStore } from "../ports/navigation";
@@ -157,6 +158,7 @@ export function TopBar(): JSX.Element {
       </div>
       <div className={styles.end}>
         <div className={`${styles.group} ${styles.tray}`}>
+          <ProfileButton className={styles.item} />
           <Tooltip text={t("ui.nav.settings")}>
             <button
               type="button"

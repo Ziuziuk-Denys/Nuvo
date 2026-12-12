@@ -1,0 +1,152 @@
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 52px;
+  padding: 40px;
+  box-sizing: border-box;
+  overflow: auto;
+  color: var(--n-ink);
+  background: color-mix(in srgb, var(--n-deep) 62%, transparent);
+  backdrop-filter: blur(46px) saturate(1.5);
+  user-select: none;
+}
+
+.head {
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  margin: 8px 0 0;
+  font-size: 15px;
+  opacity: 0.6;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 200px;
+}
+
+.cover {
+  position: relative;
+  margin-bottom: 8px;
+}
+
+.pick {
+  position: relative;
+  display: block;
+  padding: 4px;
+  border: 0;
+  border-radius: 30px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color var(--n-t-quick) var(--n-ease-out);
+}
+
+.pick:hover,
+.pick:focus-visible {
+  outline: none;
+  background: var(--n-fill-hover);
+}
+
+.pick[data-active] {
+  background: color-mix(in srgb, var(--n-ink) 14%, transparent);
+}
+
+.badge {
+  position: absolute;
+  inset: 4px;
+  display: grid;
+  place-items: center;
+  border-radius: 26px;
+  background: rgb(0 0 0 / 0.45);
+  color: #fff;
+}
+
+.remove {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--n-deep);
+  color: var(--n-ink);
+  cursor: pointer;
+}
+
+.remove[data-confirming] {
+  background: var(--n-ink);
+  color: var(--n-deep);
+}
+
+.name {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 17px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nameField {
+  box-sizing: border-box;
+  width: 168px;
+  padding: 3px 8px;
+  border: 0;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--n-ink) 10%, transparent);
+  color: inherit;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  text-align: center;
+  outline: none;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--n-ink) 40%, transparent);
+}
+
+.note {
+  font-size: 13px;
+  opacity: 0.6;
+}
+
+.blank {
+  display: grid;
+  place-items: center;
+  width: 192px;
+  height: 192px;
+  border-radius: 26px;
+  background: var(--n-fill);
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
