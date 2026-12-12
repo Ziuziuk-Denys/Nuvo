@@ -220,7 +220,7 @@ export function DiscoverArc({ tracks }: { tracks: Track[] }): JSX.Element {
           </li>
         ))}
       </ul>
-      <p className={styles.caption} style={{ top: ring.centreY + (ring.cover / 2) * 1.12 + 14 }}>
+      <p className={styles.caption} data-float="" style={{ top: ring.centreY + (ring.cover / 2) * 1.12 + 14 }}>
         <span className={styles.title} aria-hidden="true">
           {current.title}
         </span>

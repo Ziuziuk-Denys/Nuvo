@@ -36,12 +36,12 @@ function BringMusic(): JSX.Element {
     first ? { className: `${className} n-enter`, style: { "--n-i": index } as CSSProperties } : { className };
   return (
     <section className={styles.bring} aria-labelledby="bring-title" data-bring="" data-tour="home-start">
-      <h2 id="bring-title" {...rise(styles.title, 0)}>
+      <h2 id="bring-title" data-float="" {...rise(styles.title, 0)}>
         {t("ui.home.bring.title")}
       </h2>
       <div className={styles.phrase}>
         <p {...rise(styles.line, 1)}>
-          <span>{t("ui.home.bring.from")}</span>
+          <span data-float="">{t("ui.home.bring.from")}</span>
           <span className={styles.sources}>
             {IMPORT_LINKS.map((source) => (
               <button key={source} type="button" className={styles.chip} data-source={source} onClick={() => void openImportSheet(source)}>
@@ -52,7 +52,7 @@ function BringMusic(): JSX.Element {
           </span>
         </p>
         <p {...rise(styles.line, 2)}>
-          <span>{t("ui.home.bring.or")}</span>
+          <span data-float="">{t("ui.home.bring.or")}</span>
           <button type="button" className={`${styles.chip} ${styles.files}`} onClick={() => void addMusic()}>
             <Icon name="folder-add" size={16} />
             {t("ui.home.bring.files")}
@@ -63,7 +63,9 @@ function BringMusic(): JSX.Element {
           </button>
         </p>
       </div>
-      <p {...rise(styles.hint, 3)}>{t("ui.home.bring.drop")}</p>
+      <p data-float="" {...rise(styles.hint, 3)}>
+        {t("ui.home.bring.drop")}
+      </p>
     </section>
   );
 }

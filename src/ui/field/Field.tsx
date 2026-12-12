@@ -6,6 +6,8 @@ import { useCustomizationStore, wallpaperKind } from "../ports/settings";
 import { isWindowVisible, onWindowVisibilityChange } from "../ports/window";
 import { useLook } from "../ports/theme";
 import { Banner } from "./Banner";
+import { FloatingInk } from "./FloatingInk";
+import { FLOOR_BLUR, dimFloor, sampleCells, setWallpaperCells, useWallpaperCells } from "./wallpaperTone";
 import { useCalmStore } from "./calm";
 import { Sky } from "./Sky";
 import { useReducedEffects } from "../effects";
@@ -54,6 +56,7 @@ export function Field(): JSX.Element {
   const dark = look.mode === "dark";
   return (
     <div className={styles.field} aria-hidden="true" data-mode={look.mode}>
+      <FloatingInk />
       {wallpaper ? (
         <Wallpaper src={wallpaper} />
       ) : cover ? (
@@ -113,9 +116,40 @@ function Backdrop({ src, dark, blur, dim, tall }: { src: string; dark: boolean; 
   );
 }
 
+export function useDimFloor(): number {
+  const cells = useWallpaperCells();
+  return dimFloor(cells, useLook().mode === "dark");
+}
+
+function useWallpaperSample(src: string): void {
+  useEffect(() => {
+    if (wallpaperKind(src) === "video") {
+      setWallpaperCells(null);
+      return;
+    }
+    let live = true;
+    const picture = new Image();
+    picture.crossOrigin = "anonymous";
+    picture.addEventListener("load", () => live && setWallpaperCells(sampleCells(picture)));
+    picture.src = src;
+    return () => {
+      live = false;
+      setWallpaperCells(null);
+    };
+  }, [src]);
+}
+
 function Wallpaper({ src }: { src: string }) {
-  const blur = useCustomizationStore((s) => s.backgroundBlur);
-  const dim = useCustomizationStore((s) => s.backgroundDim);
+  useWallpaperSample(src);
+  const floor = useDimFloor();
+  const blur = Math.max(
+    useCustomizationStore((s) => s.backgroundBlur),
+    floor > 0 ? FLOOR_BLUR : 0,
+  );
+  const dim = Math.max(
+    useCustomizationStore((s) => s.backgroundDim),
+    floor,
+  );
   const fit = useCustomizationStore((s) => s.backgroundFit);
   const visible = useSyncExternalStore(onWindowVisibilityChange, isWindowVisible);
   const reduced = useReducedEffects();

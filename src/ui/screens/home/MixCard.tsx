@@ -56,14 +56,14 @@ export function MixCard({ mix, number, title, subtitle, lead = false, onOpen, on
         </span>
       </div>
       {lead ? (
-        <div className={styles.leadCaption}>
+        <div className={styles.leadCaption} data-float="">
           <h2 className={styles.leadTitle} data-tour="mixes">
             {title}
           </h2>
           <span className={styles.subtitle}>{subtitle}</span>
         </div>
       ) : (
-        <div className={styles.caption}>
+        <div className={styles.caption} data-float="">
           <span className={styles.title}>{title}</span>
           <span className={styles.subtitle}>{subtitle}</span>
         </div>

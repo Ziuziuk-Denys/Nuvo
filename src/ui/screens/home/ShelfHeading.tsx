@@ -8,7 +8,7 @@ import styles from "./SavedShelf.module.css";
 export function ShelfHeading({ icon, title, busy = false, onRefresh }: { icon: IconName; title: string; busy?: boolean; onRefresh?: () => void }): JSX.Element {
   const { t } = useTranslation();
   return (
-    <div className={styles.heading}>
+    <div className={styles.heading} data-float="">
       <Icon name={icon} size={24} />
       <h2 className={styles.title}>{title}</h2>
       {onRefresh ? (

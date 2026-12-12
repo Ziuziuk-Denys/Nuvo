@@ -13,7 +13,8 @@ import {
   wallpaperKind,
   type WallpaperFit,
 } from "../../ports/settings";
-import { WallpaperMedia } from "../../field/Field";
+import { WallpaperMedia, useDimFloor } from "../../field/Field";
+import { FLOOR_BLUR } from "../../field/wallpaperTone";
 import { MEDIA_REFUSALS, MEDIA_TYPES } from "../../mediaFiles";
 import { FRAME_CAPS, LOOKS, useEffectsStore, type FrameCap } from "../../effects";
 import { Segmented, SettingBlock, SettingGroup, SettingRow, Switch } from "./controls";
@@ -109,6 +110,8 @@ function WallpaperRows({ t }: { t: TFunction }): JSX.Element {
       setFit: store.setBackgroundFit,
     })),
   );
+  const dimFloor = useDimFloor();
+  const blurFloor = dimFloor > 0 ? Math.max(MIN_WALLPAPER_BLUR, FLOOR_BLUR) : MIN_WALLPAPER_BLUR;
   const fitLabel = t(KEYS + "wallpaper_fit");
   const blurLabel = t(KEYS + "wallpaper_blur");
   const dimLabel = t(KEYS + "wallpaper_dim");
@@ -125,8 +128,8 @@ function WallpaperRows({ t }: { t: TFunction }): JSX.Element {
           <span className={styles.rowSlider}>
             <Slider
               label={blurLabel}
-              value={look.blur}
-              min={MIN_WALLPAPER_BLUR}
+              value={Math.max(look.blur, blurFloor)}
+              min={blurFloor}
               max={MAX_WALLPAPER_BLUR}
               step={1}
               format={(px) => px + " px"}
@@ -139,7 +142,15 @@ function WallpaperRows({ t }: { t: TFunction }): JSX.Element {
         title={dimLabel}
         control={
           <span className={styles.rowSlider}>
-            <Slider label={dimLabel} value={look.dim} min={0} max={MAX_WALLPAPER_DIM} step={1} format={(share) => share + "%"} onChange={look.setDim} />
+            <Slider
+              label={dimLabel}
+              value={Math.max(look.dim, dimFloor)}
+              min={dimFloor}
+              max={MAX_WALLPAPER_DIM}
+              step={1}
+              format={(share) => share + "%"}
+              onChange={look.setDim}
+            />
           </span>
         }
       />
