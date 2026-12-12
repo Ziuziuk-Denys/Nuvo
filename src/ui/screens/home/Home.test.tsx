@@ -22,6 +22,7 @@ const mocks = vi.hoisted(() => ({
   offlineMixes: vi.fn(),
   offlineSongs: vi.fn(),
   addMusic: vi.fn(),
+  addFolder: vi.fn(),
   network: { offlineMode: false, reachable: true },
 }));
 vi.mock("../../ports/homeShelves", () => ({
@@ -51,7 +52,7 @@ vi.mock("../../ports/covers", () => ({
   useCoverFluidColors: () => ({ color1: "rgb(0, 0, 0)", logoColor: "rgb(255, 255, 255)" }),
 }));
 vi.mock("./ColdStart", () => ({ ColdStart: () => <p>cold-start</p> }));
-vi.mock("../local/addMusic", () => ({ useAddMusic: () => mocks.addMusic }));
+vi.mock("../local/addMusic", () => ({ useAddMusic: () => mocks.addMusic, useAddMusicFolder: () => mocks.addFolder }));
 vi.mock("../../ports/network", () => ({
   useOfflineMode: () => mocks.network.offlineMode,
   useStreamingReachable: () => mocks.network.reachable,
@@ -259,6 +260,8 @@ describe("Home offline", () => {
     expect(host.querySelector("[data-slot=cold-start]")).toBeNull();
     act(() => [...host.querySelectorAll("button")].find((node) => node.textContent === "ui.local.add_files")!.click());
     expect(mocks.addMusic).toHaveBeenCalledOnce();
+    act(() => [...host.querySelectorAll("button")].find((node) => node.textContent === "ui.local.add_folder")!.click());
+    expect(mocks.addFolder).toHaveBeenCalledOnce();
   });
 });
 

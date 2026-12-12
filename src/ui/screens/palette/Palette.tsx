@@ -49,7 +49,7 @@ import { useTour } from "../../tour/tourStore";
 import { formatDuration } from "../entity/entityModel";
 import { useGateStore } from "../lock/gateState";
 import { historyHref, localResults, SEARCH_FILTERS, songsToRank, subtitleOf, uniqueResults, withSoundCloud, type SearchFilter } from "../search/searchModel";
-import { useAddMusic } from "../local/addMusic";
+import { useAddMusic, useAddMusicFolder } from "../local/addMusic";
 import { SETTING_ITEMS } from "../settings/settingItems";
 import { buildCommands, rankCommands, soundCommands } from "./commands";
 import { filteredResults, paletteResults } from "./paletteModel";
@@ -415,6 +415,7 @@ function PalettePanel({
     if (track) action(track);
   };
   const addMusic = useAddMusic();
+  const addFolder = useAddMusicFolder();
   const commands = buildCommands({
     t,
     translations: getTranslationsForAllLocales,
@@ -425,6 +426,7 @@ function PalettePanel({
       home: () => go("/"),
       library: () => go("/library"),
       add_files: () => void addMusic(),
+      add_folder: () => void addFolder(),
       search: () => go(trimmed ? `/search?q=${encodeURIComponent(trimmed)}` : "/search"),
       settings: openSettings,
       play_pause: () => playerEngine.togglePlayPause(),

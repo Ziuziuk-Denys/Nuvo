@@ -51,7 +51,7 @@ import { groupAlbums } from "../local/albums";
 import look from "../look.module.css";
 import { MediaRowPlaceholder } from "../MediaRow";
 import { SearchField } from "../SearchField";
-import { useAddMusic } from "../local/addMusic";
+import { useAddMusicFolder } from "../local/addMusic";
 import styles from "./Library.module.css";
 import { RecentlyDeletedSheet } from "./RecentlyDeletedSheet";
 import { progressByPlaylist } from "../../ports/imports";
@@ -212,7 +212,7 @@ export function Library(): JSX.Element {
   const scroller = useShellScroller();
 
   const { entries, loading, failed } = useLibraryEntries(t);
-  const addMusic = useAddMusic();
+  const addFolder = useAddMusicFolder();
   const contentKey = `${tab}:${view}:${loading}`;
   usePageBackdrop(useLikesCover(), { blur: 56, dim: 0.22 });
   const sort = sortOf(sorts, tab);
@@ -303,7 +303,7 @@ export function Library(): JSX.Element {
         tour="library-import"
         actions={[
           { label: t("ui.library.import"), primary: true, onClick: () => useImportsUi.getState().openImport() },
-          { label: t("ui.local.add_files"), onClick: () => void addMusic() },
+          { label: t("ui.local.add_folder"), onClick: () => void addFolder() },
         ]}
       />
     );
