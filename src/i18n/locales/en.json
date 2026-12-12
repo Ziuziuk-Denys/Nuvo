@@ -1673,10 +1673,8 @@
       "new_hint": "Start from a few favourites",
       "name_label": "Profile name",
       "name_placeholder": "Name",
-      "create": "Create",
       "manage": "Manage profiles",
       "done": "Done",
-      "rename": "Rename",
       "remove": "Remove",
       "remove_confirm": "Tap again to remove",
       "ask_at_start": "Ask at start"
