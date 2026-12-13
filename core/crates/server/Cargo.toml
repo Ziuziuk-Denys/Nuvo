@@ -46,7 +46,7 @@ libc = "0.2"
 
 # Free space and the pipe DACL; already in the lock through the Windows keyring store.
 [target.'cfg(windows)'.dependencies]
-windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security", "Win32_Security_Authorization", "Win32_Storage_FileSystem"] }
+windows-sys = { version = "0.101", features = ["Win32_Foundation", "Win32_Security", "Win32_Security_Authorization", "Win32_Storage_FileSystem"] }
 
 # macOS and Windows have no system OpenSSL 3 for SQLCipher to link, so a release carries its own copy there
 [target.'cfg(any(windows, target_os = "macos"))'.dependencies]
