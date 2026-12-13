@@ -21,7 +21,33 @@ Nuvo is a free, open-source music player for Linux, Windows and macOS. It plays 
 
 ## New in 0.5.3
 
+<div align="center">
 
+**Profiles.** Keep a profile for work, one for the gym, one for late at night. Pick who is listening when Nuvo opens, or switch from the top bar.
+
+</div>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/shots/profiles-dark.webp"><img src=".github/readme/shots/profiles-light.webp" width="100%" alt="The profile picker: Who is listening, with four profiles drawn from their covers and a New profile tile."></picture>
+
+<br>
+
+<div align="center">
+
+**Albums on this computer.** Music from your folders is grouped into albums by its tags, with the cover from the file or the folder.
+
+</div>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/shots/albums-dark.webp"><img src=".github/readme/shots/albums-light.webp" width="100%" alt="Library, On this computer: a grid of albums with their covers."></picture>
+
+<br>
+
+<div align="center">
+
+**An album page.** Open one for the whole record, with its songs in track order.
+
+</div>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/readme/shots/album-dark.webp"><img src=".github/readme/shots/album-light.webp" width="100%" alt="An album page with the cover, the artist, Play and Shuffle, and three songs."></picture>
 
 - Local music shows as albums, grouped by the album tag. Each album has its own page, and the albums also sit in Library next to the ones you saved
 - The first screen, an empty Library and the command palette offer a whole music folder, not only single files

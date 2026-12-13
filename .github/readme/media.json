@@ -13,7 +13,10 @@
     "studio": "stills/studio-dark.png",
     "discover": "stills/discover-{theme}.png",
     "artist": "stills/artist-{theme}.png",
-    "karaoke": "stills/karaoke-awake-{theme}.png"
+    "karaoke": "stills/karaoke-awake-{theme}.png",
+    "profiles": "profiles-{theme}.png",
+    "albums": "albums-{theme}.png",
+    "album": "album-{theme}.png"
   },
   "widgets": {
     "scene": {
@@ -30,10 +33,10 @@
     "search": {
       "shot": "search",
       "box": [
-        0.228,
-        0.012,
-        0.545,
-        0.655
+        0.311,
+        0.056,
+        0.379,
+        0.31
       ],
       "radius": 18,
       "width": 500
@@ -146,5 +149,27 @@
     "shot": "scene",
     "video": "<img src=\".github/readme/motion/scene.webp\" width=\"100%\" alt=\"Nuvo Scene: the words of the song land as they are sung\">"
   },
-  "new": []
+  "new": [
+    {
+      "shot": "profiles",
+      "title": "Profiles.",
+      "caption": "Keep a profile for work, one for the gym, one for late at night. Pick who is listening when Nuvo opens, or switch from the top bar.",
+      "alt": "The profile picker: Who is listening, with four profiles drawn from their covers and a New profile tile.",
+      "video": ""
+    },
+    {
+      "shot": "albums",
+      "title": "Albums on this computer.",
+      "caption": "Music from your folders is grouped into albums by its tags, with the cover from the file or the folder.",
+      "alt": "Library, On this computer: a grid of albums with their covers.",
+      "video": ""
+    },
+    {
+      "shot": "album",
+      "title": "An album page.",
+      "caption": "Open one for the whole record, with its songs in track order.",
+      "alt": "An album page with the cover, the artist, Play and Shuffle, and three songs.",
+      "video": ""
+    }
+  ]
 }
