@@ -103,6 +103,7 @@ afterAll(async () => {
 describe("local files", () => {
   it("the tab invites adding a folder, then lists the files with the unsupported one dimmed", async () => {
     const live = session!;
+    await live.page.evaluate(() => localStorage.setItem("nuvo.local.view", "songs"));
     await openLocalTab(live);
     await expect.poll(() => live.page.getByText("Play your own files").count()).toBe(1);
     await shot(live, "local-empty-en", 1200, 780);
