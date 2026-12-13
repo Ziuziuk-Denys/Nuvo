@@ -146,27 +146,5 @@
     "shot": "scene",
     "video": "<img src=\".github/readme/motion/scene.webp\" width=\"100%\" alt=\"Nuvo Scene: the words of the song land as they are sung\">"
   },
-  "new": [
-    {
-      "shot": "artist",
-      "title": "Artist pages.",
-      "caption": "An edge-to-edge photo, the latest release, popular songs and what you played, one click from any artist's name.",
-      "alt": "The Tame Impala page in Nuvo: the photo behind the name, the latest album and popular songs",
-      "video": ""
-    },
-    {
-      "shot": "search",
-      "title": "Search.",
-      "caption": "Ctrl K answers while you type. The filter above the list picks songs, artists, albums or playlists.",
-      "alt": "The search palette over Home: Tame Impala as the top result, songs, albums and the filter",
-      "video": ""
-    },
-    {
-      "shot": "karaoke",
-      "title": "Karaoke.",
-      "caption": "The controls fade while a song plays and come back with the pointer.",
-      "alt": "The karaoke view with the cover, calm controls and the sung line lit",
-      "video": ""
-    }
-  ]
+  "new": []
 }

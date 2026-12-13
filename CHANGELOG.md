@@ -1,5 +1,41 @@
 # Changelog
 
+## 0.5.3
+
+Notes, albums and ListenBrainz. Music kept on your disk shows up as albums, you can write a note on any song, and plays can go to ListenBrainz as well as Last.fm. Text over a busy wallpaper stays readable.
+
+- **Albums for local music.** "On this computer" opens on an Albums grid, grouped by the album tag. Each album has its own page with Play and Shuffle, and the albums also appear in Library next to the ones you saved.
+- **Add a whole music folder.** The first screen, an empty Library and the command palette now offer a folder, not only single files.
+- **Notes on songs.** "Add a note" in a song's menu opens a small sheet beside the cover. Notes stay in your library on your computer and are never sent anywhere.
+- **ListenBrainz.** Settings, Services has a ListenBrainz section. It works alone or together with Last.fm, and a service that is down never holds the other one back.
+- **Profiles, first step.** A button in the top bar opens a "Who is listening?" picker where you name profiles and choose one. In this version every profile still shares one library; separate libraries come later.
+- **Readable over a wallpaper.** Text that sits right on your wallpaper picks light or dark by what is behind it. If a picture is too busy for either, Fade and Blur start from a small minimum, shown on their sliders.
+- **A clearer share link sheet.** It looks like the regular import sheet, with covers, a name for a new playlist, and picking a playlist no longer closes the window. An import can go into one of your own playlists, and the finished toast opens the report of what was not placed.
+- **Clips and Scene.** The Scene tour can be skipped, Space in the clip studio pauses once, an exported clip keeps its own cover and text in the result, and dark scenes keep more detail in exports.
+- **YouTube account playback.** Nuvo gives up on a slow account path after four seconds and plays the song the normal way, and it stops trying the account for five minutes after repeated failures. The sign-in sheet no longer returns after "Not now".
+- **Smaller fixes.** The window can be narrower, so a portrait monitor works. Rich Presence also finds Canary, Vesktop, Equibop and Legcord. Settings blocks without a heading have less empty space. The shuffle card's Play button has its own style. The AppImage desktop entry passes the catalog validator.
+
+**Updating from 0.5.2.** Your settings and library stay as they are. A database step adds notes and the ListenBrainz queue the first time you start.
+
+Tell us what works and what breaks in [the chat](https://t.me/getnuvo_chat), on [Discord](https://discord.gg/rHz3dg9S9T) or on [GitHub Issues](https://github.com/Ziuziuk-Denys/Nuvo/issues).
+
+### По-русски
+
+Заметки, альбомы и ListenBrainz. Музыка с диска показывается альбомами, к любой песне можно написать заметку, а прослушивания уходят в ListenBrainz наравне с Last.fm. Текст поверх пёстрых обоев остаётся читаемым.
+
+- **Альбомы для своей музыки.** «На этом компьютере» открывается сеткой альбомов по тегу альбома. У каждого альбома своя страница с кнопками «Слушать» и «Перемешать», а в «Библиотеке» они лежат рядом с сохранёнными.
+- **Папка целиком.** Первый экран, пустая «Библиотека» и командная палитра теперь предлагают папку, а не только отдельные файлы.
+- **Заметки к песням.** «Добавить заметку» в меню песни открывает небольшое окно рядом с обложкой. Заметки лежат в вашей библиотеке на компьютере и никуда не отправляются.
+- **ListenBrainz.** В «Настройки, Сервисы» появился раздел ListenBrainz. Он работает сам по себе или вместе с Last.fm, а сервис, который не отвечает, не задерживает другой.
+- **Профили, первый шаг.** Кнопка в верхней панели открывает выбор «Кто слушает?»: профили можно назвать и выбрать. Пока все профили делят одну библиотеку, отдельные библиотеки появятся позже.
+- **Текст читается поверх обоев.** Текст прямо на обоях выбирает светлый или тёмный цвет по тому, что за ним. Если картинка слишком пёстрая для обоих, у «Приглушения» и «Размытия» появляется небольшой минимум, он виден на ползунках.
+- **Яснее окно ссылки для импорта.** Оно выглядит как обычное окно импорта: с обложками, именем для нового плейлиста, и выбор плейлиста больше не закрывает окно. Импорт можно отправить в один из ваших плейлистов, а итоговое уведомление открывает отчёт о том, что не нашлось.
+- **Клипы и сцена.** Тур по сцене можно пропустить, пробел в студии клипов ставит на паузу один раз, у готового клипа в результате его собственные обложка и текст, а тёмные сцены в экспорте сохраняют больше деталей.
+- **Воспроизведение через аккаунт YouTube.** Nuvo бросает медленный путь через аккаунт через четыре секунды и играет песню обычным способом, а после повторных сбоев не трогает аккаунт пять минут. Окно входа больше не возвращается после «Не сейчас».
+- **Мелкие правки.** Окно можно сделать уже, так что портретный монитор подходит. Rich Presence находит Canary, Vesktop, Equibop и Legcord. У блоков настроек без заголовка меньше пустого места. У кнопки «Играть» на карточке перемешивания свой стиль. Файл AppImage проходит проверку каталога.
+
+**Обновление с 0.5.2.** Настройки и библиотека остаются как были. При первом запуске база получит заметки и очередь для ListenBrainz.
+
 ## 0.5.2
 
 A fennec and a pocket player. Nuvo has a new mark, and every theme has its own picture. A small window made of the cover keeps the song at hand, you can time lyrics word by word, and covers from more places show up in Scene.
