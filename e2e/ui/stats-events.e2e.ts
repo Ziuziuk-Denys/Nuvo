@@ -131,6 +131,7 @@ afterAll(async () => {
 
 describe("play events", () => {
   it("starts from a scanned folder", async () => {
+    await page.evaluate(() => localStorage.setItem("nuvo.local.view", "songs"));
     await open("#/library?tab=local");
     await page.reload();
     await page.getByRole("button", { name: "Add a music folder" }).click();

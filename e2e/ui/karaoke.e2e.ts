@@ -113,7 +113,7 @@ it("rests after 3 s of play without moving the cover, wakes for the pointer and 
     await session.setSize(size);
     const gaps = await page.evaluate(() => ({
       above: document.querySelector("section > div")!.getBoundingClientRect().top,
-      below: innerHeight - document.querySelector('section button[aria-label="Pause"] path')!.getBoundingClientRect().bottom,
+      below: innerHeight - document.querySelector('section button[aria-label="Pause"] path:last-of-type')!.getBoundingClientRect().bottom,
     }));
     expect(Math.abs(gaps.above - gaps.below), `${size.width}: ${gaps.above} above, ${gaps.below} below`).toBeLessThanOrEqual(4);
   }
